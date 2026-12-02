@@ -76,9 +76,6 @@ FixedIncomeLatestQuotes: "Get latest quotes"
   isins (query, string, required) -> isins
   trade-size (query, int) -> trade_size
 
-LatestRates: "Get latest rates for currency pairs"
-  currency-pairs (query, string, required) -> currency_pairs
-
 LegacyCalendar: "Get US market calendar"
   date-type (query, string) -> date_type
   end (query, string) -> end
@@ -150,16 +147,8 @@ OptionTrades: "Get historical trades"
   start (query, string) -> start
   symbols (query, string, required) -> symbols
 
-Rates: "Get historical rates for currency pairs"
-  currency-pairs (query, string, required) -> currency_pairs
-  end (query, string) -> end
-  limit (query, int, default=1000) -> limit
-  page-token (query, string) -> page_token
-  sort (query, string) -> sort
-  start (query, string) -> start
-  timeframe (query, string, default=1Min) -> timeframe
-
 StockAuctionSingle: "Get historical auctions (single)"
+  end-user-id (header, string) -> End-User-Id
   asof (query, string) -> asof
   currency (query, string) -> currency
   end (query, string) -> end
@@ -171,6 +160,7 @@ StockAuctionSingle: "Get historical auctions (single)"
   symbol (path, string, required) -> symbol
 
 StockAuctions: "Get historical auctions"
+  end-user-id (header, string) -> End-User-Id
   asof (query, string) -> asof
   currency (query, string) -> currency
   end (query, string) -> end
@@ -182,6 +172,7 @@ StockAuctions: "Get historical auctions"
   symbols (query, string, required) -> symbols
 
 StockBarSingle: "Get historical bars (single symbol)"
+  end-user-id (header, string) -> End-User-Id
   adjustment (query, string, default=raw) -> adjustment
   asof (query, string) -> asof
   currency (query, string) -> currency
@@ -195,6 +186,7 @@ StockBarSingle: "Get historical bars (single symbol)"
   timeframe (query, string, required) -> timeframe
 
 StockBars: "Get historical bars"
+  end-user-id (header, string) -> End-User-Id
   adjustment (query, string, default=raw) -> adjustment
   asof (query, string) -> asof
   currency (query, string) -> currency
@@ -208,42 +200,51 @@ StockBars: "Get historical bars"
   timeframe (query, string, required) -> timeframe
 
 StockLatestBarSingle: "Get latest bar (single symbol)"
+  end-user-id (header, string) -> End-User-Id
   currency (query, string) -> currency
   feed (query, string) -> feed
   symbol (path, string, required) -> symbol
 
 StockLatestBars: "Get latest bars"
+  end-user-id (header, string) -> End-User-Id
   currency (query, string) -> currency
   feed (query, string) -> feed
   symbols (query, string, required) -> symbols
 
 StockLatestQuoteSingle: "Get latest quote (single symbol)"
+  end-user-id (header, string) -> End-User-Id
   currency (query, string) -> currency
   feed (query, string) -> feed
   symbol (path, string, required) -> symbol
 
 StockLatestQuotes: "Get latest quotes"
+  end-user-id (header, string) -> End-User-Id
   currency (query, string) -> currency
   feed (query, string) -> feed
   symbols (query, string, required) -> symbols
 
 StockLatestTradeSingle: "Get latest trade (single symbol)"
+  end-user-id (header, string) -> End-User-Id
   currency (query, string) -> currency
   feed (query, string) -> feed
   symbol (path, string, required) -> symbol
 
 StockLatestTrades: "Get latest trades"
+  end-user-id (header, string) -> End-User-Id
   currency (query, string) -> currency
   feed (query, string) -> feed
   symbols (query, string, required) -> symbols
 
 StockMetaConditions: "Get condition codes"
+  end-user-id (header, string) -> End-User-Id
   tape (query, string, required) -> tape
   ticktype (path, string, required) -> ticktype
 
 StockMetaExchanges: "Get exchange codes"
+  end-user-id (header, string) -> End-User-Id
 
 StockQuoteSingle: "Get historical quotes (single symbol)"
+  end-user-id (header, string) -> End-User-Id
   asof (query, string) -> asof
   currency (query, string) -> currency
   end (query, string) -> end
@@ -255,6 +256,7 @@ StockQuoteSingle: "Get historical quotes (single symbol)"
   symbol (path, string, required) -> symbol
 
 StockQuotes: "Get historical quotes"
+  end-user-id (header, string) -> End-User-Id
   asof (query, string) -> asof
   currency (query, string) -> currency
   end (query, string) -> end
@@ -266,16 +268,19 @@ StockQuotes: "Get historical quotes"
   symbols (query, string, required) -> symbols
 
 StockSnapshotSingle: "Get snapshot (single symbol)"
+  end-user-id (header, string) -> End-User-Id
   currency (query, string) -> currency
   feed (query, string) -> feed
   symbol (path, string, required) -> symbol
 
 StockSnapshots: "Get snapshots"
+  end-user-id (header, string) -> End-User-Id
   currency (query, string) -> currency
   feed (query, string) -> feed
   symbols (query, string, required) -> symbols
 
 StockTradeSingle: "Get historical trades (single symbol)"
+  end-user-id (header, string) -> End-User-Id
   asof (query, string) -> asof
   currency (query, string) -> currency
   end (query, string) -> end
@@ -287,6 +292,7 @@ StockTradeSingle: "Get historical trades (single symbol)"
   symbol (path, string, required) -> symbol
 
 StockTrades: "Get historical trades"
+  end-user-id (header, string) -> End-User-Id
   asof (query, string) -> asof
   currency (query, string) -> currency
   end (query, string) -> end
@@ -295,6 +301,50 @@ StockTrades: "Get historical trades"
   page-token (query, string) -> page_token
   sort (query, string) -> sort
   start (query, string) -> start
+  symbols (query, string, required) -> symbols
+
+StockV3Bars: "Get historical bars"
+  end (query, string) -> end
+  feed (path, string, required) -> feed
+  page-size (query, int, default=1000) -> page_size
+  page-token (query, string) -> page_token
+  sort (query, string) -> sort
+  start (query, string, required) -> start
+  symbols (query, string, required) -> symbols
+  timeframe (query, string, required) -> timeframe
+
+StockV3LatestBars: "Get latest bars"
+  feed (path, string, required) -> feed
+  symbols (query, string, required) -> symbols
+
+StockV3LatestQuotes: "Get latest quotes"
+  feed (path, string, required) -> feed
+  symbols (query, string, required) -> symbols
+
+StockV3LatestTrades: "Get latest trades"
+  feed (path, string, required) -> feed
+  symbols (query, string, required) -> symbols
+
+StockV3Quotes: "Get historical quotes"
+  end (query, string) -> end
+  feed (path, string, required) -> feed
+  page-size (query, int, default=1000) -> page_size
+  page-token (query, string) -> page_token
+  sort (query, string) -> sort
+  start (query, string, required) -> start
+  symbols (query, string, required) -> symbols
+
+StockV3Snapshots: "Get snapshots"
+  feed (path, string, required) -> feed
+  symbols (query, string, required) -> symbols
+
+StockV3Trades: "Get historical trades"
+  end (query, string) -> end
+  feed (path, string, required) -> feed
+  page-size (query, int, default=1000) -> page_size
+  page-token (query, string) -> page_token
+  sort (query, string) -> sort
+  start (query, string, required) -> start
   symbols (query, string, required) -> symbols
 
 SubscribeToCorporateActionsEventsSSE: "Get subscribe to corporate actions events (SSE)"
@@ -380,7 +430,7 @@ GetV2AssetsSymbolOrAssetID: "Get an asset by ID or symbol"
 GetV2CorporateActionsAnnouncements: "Retrieve announcements"
   ca-types (query, string, required) -> ca_types
   cusip (query, string) -> cusip
-  date-type (query, string) -> date_type
+  date-type (query, string, default=payable_date) -> date_type
   since (query, string, required) -> since
   symbol (query, string) -> symbol
   until (query, string, required) -> until
@@ -542,6 +592,8 @@ PatchOrderByOrderID: "Replace order by ID"
 PostOrder: "Create an order"
   advanced-instructions (body, string) -> advanced_instructions
   client-order-id (body, string) -> client_order_id
+  event-outcome (body, string) -> event_outcome
+  expires-at (body, string) -> expires_at
   extended-hours (body, bool) -> extended_hours
   legs (body, string) -> legs
   limit-price (body, string) -> limit_price
@@ -561,6 +613,7 @@ PostOrder: "Create an order"
 
 PostTokenizationMint: "Create mint a tokenized asset"
   idempotency-key (header, string) -> Idempotency-Key
+  client-request-id (body, string) -> client_request_id
   issuer (body, string) -> issuer
   network (body, string) -> network
   qty (body, string) -> qty

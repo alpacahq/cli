@@ -54,7 +54,7 @@ var corporateActionCmd = &cobra.Command{
 var dataCmd = &cobra.Command{
 	Use:   "data",
 	Short: "Access market data",
-	Long:  "Historical and real-time market data for stocks, crypto, options, forex, and fixed income. Includes bars, quotes, trades, snapshots, auctions, screeners, and news.",
+	Long:  "Historical and real-time market data for US and international stocks, crypto, options, and fixed income. Includes bars, quotes, trades, snapshots, auctions, screeners, and news.",
 }
 
 var dataCryptoCmd = &cobra.Command{
@@ -69,11 +69,6 @@ var dataFixedIncomeCmd = &cobra.Command{
 	Long:  "Latest prices and quotes for fixed income securities identified by ISIN.",
 }
 
-var dataForexCmd = &cobra.Command{
-	Use:   "forex",
-	Short: "Foreign exchange rate data",
-}
-
 var dataMetaCmd = &cobra.Command{
 	Use:   "meta",
 	Short: "Stock exchange and condition reference data",
@@ -83,6 +78,12 @@ var dataOptionCmd = &cobra.Command{
 	Use:   "option",
 	Short: "Options market data",
 	Long:  "Bars, trades, snapshots, chains, latest quotes, and exchange/condition reference data for options.",
+}
+
+var dataStockV3Cmd = &cobra.Command{
+	Use:   "stock-v3",
+	Short: "International stock market data",
+	Long:  "Bars, quotes, trades, and snapshots for non-US stocks. Symbols use TICKER:MIC and every feed requires a subscription.",
 }
 
 var locateCmd = &cobra.Command{
@@ -351,10 +352,6 @@ var getWatchlistsCmd = fetchCmd("list", api.GetWatchlistsOp, func(cmd *cobra.Com
 	return tradingClient.GetWatchlists()
 })
 
-var latestRatesCmd = fetchCmd("latest", api.LatestRatesOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.LatestRates(queryFromFlags(cmd, api.LatestRatesOp))
-})
-
 var listCryptoFundingTransfersCmd = fetchCmd("list", api.ListCryptoFundingTransfersOp, func(cmd *cobra.Command, args []string) (any, error) {
 	return tradingClient.ListCryptoFundingTransfers()
 })
@@ -518,6 +515,8 @@ var patchOrderByOrderIDCmd = fetchCmd("replace", api.PatchOrderByOrderIDOp, func
 var postOrderCmd = fetchCmd("submit", api.PostOrderOp, func(cmd *cobra.Command, args []string) (any, error) {
 	body := &api.CreateOrderRequest{
 		ClientOrderID:  cmdutil.Str(cmd, "client-order-id"),
+		EventOutcome:   api.EventOutcome(cmdutil.Str(cmd, "event-outcome")),
+		ExpiresAt:      cmdutil.Str(cmd, "expires-at"),
 		ExtendedHours:  cmdutil.Bool(cmd, "extended-hours"),
 		LimitPrice:     cmdutil.Str(cmd, "limit-price"),
 		Notional:       cmdutil.Str(cmd, "notional"),
@@ -560,10 +559,6 @@ var postWatchlistCmd = fetchCmd("create", api.PostWatchlistOp, func(cmd *cobra.C
 	return tradingClient.PostWatchlist(body)
 })
 
-var ratesCmd = fetchCmd("rates", api.RatesOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.Rates(queryFromFlags(cmd, api.RatesOp))
-})
-
 var removeAssetFromWatchlistCmd = fetchCmd("remove", api.RemoveAssetFromWatchlistOp, func(cmd *cobra.Command, args []string) (any, error) {
 	return tradingClient.RemoveAssetFromWatchlist(cmdutil.Str(cmd, "watchlist-id"), cmdutil.Str(cmd, "symbol"))
 })
@@ -573,75 +568,103 @@ var searchVASPsCmd = fetchCmd("search", api.SearchVASPsOp, func(cmd *cobra.Comma
 })
 
 var stockAuctionSingleCmd = fetchCmd("auction", api.StockAuctionSingleOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockAuctionSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockAuctionSingleOp))
+	return dataClient.StockAuctionSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockAuctionSingleOp), headersFromFlags(cmd, api.StockAuctionSingleOp))
 })
 
 var stockAuctionsCmd = fetchCmd("auctions", api.StockAuctionsOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockAuctions(queryFromFlags(cmd, api.StockAuctionsOp))
+	return dataClient.StockAuctions(queryFromFlags(cmd, api.StockAuctionsOp), headersFromFlags(cmd, api.StockAuctionsOp))
 })
 
 var stockBarSingleCmd = fetchCmd("bars", api.StockBarSingleOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockBarSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockBarSingleOp))
+	return dataClient.StockBarSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockBarSingleOp), headersFromFlags(cmd, api.StockBarSingleOp))
 })
 
 var stockBarsCmd = fetchCmd("multi-bars", api.StockBarsOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockBars(queryFromFlags(cmd, api.StockBarsOp))
+	return dataClient.StockBars(queryFromFlags(cmd, api.StockBarsOp), headersFromFlags(cmd, api.StockBarsOp))
 })
 
 var stockLatestBarSingleCmd = fetchCmd("latest-bar", api.StockLatestBarSingleOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockLatestBarSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockLatestBarSingleOp))
+	return dataClient.StockLatestBarSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockLatestBarSingleOp), headersFromFlags(cmd, api.StockLatestBarSingleOp))
 })
 
 var stockLatestBarsCmd = fetchCmd("latest-bars", api.StockLatestBarsOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockLatestBars(queryFromFlags(cmd, api.StockLatestBarsOp))
+	return dataClient.StockLatestBars(queryFromFlags(cmd, api.StockLatestBarsOp), headersFromFlags(cmd, api.StockLatestBarsOp))
 })
 
 var stockLatestQuoteSingleCmd = fetchCmd("latest-quote", api.StockLatestQuoteSingleOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockLatestQuoteSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockLatestQuoteSingleOp))
+	return dataClient.StockLatestQuoteSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockLatestQuoteSingleOp), headersFromFlags(cmd, api.StockLatestQuoteSingleOp))
 })
 
 var stockLatestQuotesCmd = fetchCmd("latest-quotes", api.StockLatestQuotesOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockLatestQuotes(queryFromFlags(cmd, api.StockLatestQuotesOp))
+	return dataClient.StockLatestQuotes(queryFromFlags(cmd, api.StockLatestQuotesOp), headersFromFlags(cmd, api.StockLatestQuotesOp))
 })
 
 var stockLatestTradeSingleCmd = fetchCmd("latest-trade", api.StockLatestTradeSingleOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockLatestTradeSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockLatestTradeSingleOp))
+	return dataClient.StockLatestTradeSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockLatestTradeSingleOp), headersFromFlags(cmd, api.StockLatestTradeSingleOp))
 })
 
 var stockLatestTradesCmd = fetchCmd("latest-trades", api.StockLatestTradesOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockLatestTrades(queryFromFlags(cmd, api.StockLatestTradesOp))
+	return dataClient.StockLatestTrades(queryFromFlags(cmd, api.StockLatestTradesOp), headersFromFlags(cmd, api.StockLatestTradesOp))
 })
 
 var stockMetaConditionsCmd = fetchCmd("conditions", api.StockMetaConditionsOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return voidResponse(dataClient.StockMetaConditions(cmdutil.Str(cmd, "ticktype"), queryFromFlags(cmd, api.StockMetaConditionsOp)))
+	return voidResponse(dataClient.StockMetaConditions(cmdutil.Str(cmd, "ticktype"), queryFromFlags(cmd, api.StockMetaConditionsOp), headersFromFlags(cmd, api.StockMetaConditionsOp)))
 })
 
 var stockMetaExchangesCmd = fetchCmd("exchanges", api.StockMetaExchangesOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return voidResponse(dataClient.StockMetaExchanges())
+	return voidResponse(dataClient.StockMetaExchanges(headersFromFlags(cmd, api.StockMetaExchangesOp)))
 })
 
 var stockQuoteSingleCmd = fetchCmd("quotes", api.StockQuoteSingleOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockQuoteSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockQuoteSingleOp))
+	return dataClient.StockQuoteSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockQuoteSingleOp), headersFromFlags(cmd, api.StockQuoteSingleOp))
 })
 
 var stockQuotesCmd = fetchCmd("multi-quotes", api.StockQuotesOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockQuotes(queryFromFlags(cmd, api.StockQuotesOp))
+	return dataClient.StockQuotes(queryFromFlags(cmd, api.StockQuotesOp), headersFromFlags(cmd, api.StockQuotesOp))
 })
 
 var stockSnapshotSingleCmd = fetchCmd("snapshot", api.StockSnapshotSingleOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return voidResponse(dataClient.StockSnapshotSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockSnapshotSingleOp)))
+	return voidResponse(dataClient.StockSnapshotSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockSnapshotSingleOp), headersFromFlags(cmd, api.StockSnapshotSingleOp)))
 })
 
 var stockSnapshotsCmd = fetchCmd("multi-snapshots", api.StockSnapshotsOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return voidResponse(dataClient.StockSnapshots(queryFromFlags(cmd, api.StockSnapshotsOp)))
+	return voidResponse(dataClient.StockSnapshots(queryFromFlags(cmd, api.StockSnapshotsOp), headersFromFlags(cmd, api.StockSnapshotsOp)))
 })
 
 var stockTradeSingleCmd = fetchCmd("trades", api.StockTradeSingleOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockTradeSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockTradeSingleOp))
+	return dataClient.StockTradeSingle(cmdutil.Str(cmd, "symbol"), queryFromFlags(cmd, api.StockTradeSingleOp), headersFromFlags(cmd, api.StockTradeSingleOp))
 })
 
 var stockTradesCmd = fetchCmd("multi-trades", api.StockTradesOp, func(cmd *cobra.Command, args []string) (any, error) {
-	return dataClient.StockTrades(queryFromFlags(cmd, api.StockTradesOp))
+	return dataClient.StockTrades(queryFromFlags(cmd, api.StockTradesOp), headersFromFlags(cmd, api.StockTradesOp))
+})
+
+var stockV3BarsCmd = fetchCmd("bars", api.StockV3BarsOp, func(cmd *cobra.Command, args []string) (any, error) {
+	return dataClient.StockV3Bars(cmdutil.Str(cmd, "feed"), queryFromFlags(cmd, api.StockV3BarsOp))
+})
+
+var stockV3LatestBarsCmd = fetchCmd("latest-bars", api.StockV3LatestBarsOp, func(cmd *cobra.Command, args []string) (any, error) {
+	return dataClient.StockV3LatestBars(cmdutil.Str(cmd, "feed"), queryFromFlags(cmd, api.StockV3LatestBarsOp))
+})
+
+var stockV3LatestQuotesCmd = fetchCmd("latest-quotes", api.StockV3LatestQuotesOp, func(cmd *cobra.Command, args []string) (any, error) {
+	return dataClient.StockV3LatestQuotes(cmdutil.Str(cmd, "feed"), queryFromFlags(cmd, api.StockV3LatestQuotesOp))
+})
+
+var stockV3LatestTradesCmd = fetchCmd("latest-trades", api.StockV3LatestTradesOp, func(cmd *cobra.Command, args []string) (any, error) {
+	return dataClient.StockV3LatestTrades(cmdutil.Str(cmd, "feed"), queryFromFlags(cmd, api.StockV3LatestTradesOp))
+})
+
+var stockV3QuotesCmd = fetchCmd("quotes", api.StockV3QuotesOp, func(cmd *cobra.Command, args []string) (any, error) {
+	return dataClient.StockV3Quotes(cmdutil.Str(cmd, "feed"), queryFromFlags(cmd, api.StockV3QuotesOp))
+})
+
+var stockV3SnapshotsCmd = fetchCmd("snapshots", api.StockV3SnapshotsOp, func(cmd *cobra.Command, args []string) (any, error) {
+	return dataClient.StockV3Snapshots(cmdutil.Str(cmd, "feed"), queryFromFlags(cmd, api.StockV3SnapshotsOp))
+})
+
+var stockV3TradesCmd = fetchCmd("trades", api.StockV3TradesOp, func(cmd *cobra.Command, args []string) (any, error) {
+	return dataClient.StockV3Trades(cmdutil.Str(cmd, "feed"), queryFromFlags(cmd, api.StockV3TradesOp))
 })
 
 var updateWatchlistByIDCmd = fetchCmd("update", api.UpdateWatchlistByIDOp, func(cmd *cobra.Command, args []string) (any, error) {
@@ -711,9 +734,9 @@ func init() {
 	accountCmd.AddCommand(activityCmd)
 	dataCmd.AddCommand(dataCryptoCmd)
 	dataCmd.AddCommand(dataFixedIncomeCmd)
-	dataCmd.AddCommand(dataForexCmd)
 	dataCmd.AddCommand(dataMetaCmd)
 	dataCmd.AddCommand(dataOptionCmd)
+	dataCmd.AddCommand(dataStockV3Cmd)
 	dataCmd.AddCommand(screenerCmd)
 	walletCmd.AddCommand(walletTransferCmd)
 	walletCmd.AddCommand(walletVASPCmd)
@@ -765,7 +788,6 @@ func init() {
 	watchlistCmd.AddCommand(getWatchlistByIDCmd)
 	watchlistCmd.AddCommand(getWatchlistByNameCmd)
 	watchlistCmd.AddCommand(getWatchlistsCmd)
-	dataForexCmd.AddCommand(latestRatesCmd)
 	walletTransferCmd.AddCommand(listCryptoFundingTransfersCmd)
 	walletCmd.AddCommand(listCryptoFundingWalletsCmd)
 	locateCmd.AddCommand(listLocateQuotesCmd)
@@ -789,7 +811,6 @@ func init() {
 	orderCmd.AddCommand(patchOrderByOrderIDCmd)
 	orderCmd.AddCommand(postOrderCmd)
 	watchlistCmd.AddCommand(postWatchlistCmd)
-	dataForexCmd.AddCommand(ratesCmd)
 	watchlistCmd.AddCommand(removeAssetFromWatchlistCmd)
 	walletVASPCmd.AddCommand(searchVASPsCmd)
 	dataCmd.AddCommand(stockAuctionSingleCmd)
@@ -810,6 +831,13 @@ func init() {
 	dataCmd.AddCommand(stockSnapshotsCmd)
 	dataCmd.AddCommand(stockTradeSingleCmd)
 	dataCmd.AddCommand(stockTradesCmd)
+	dataStockV3Cmd.AddCommand(stockV3BarsCmd)
+	dataStockV3Cmd.AddCommand(stockV3LatestBarsCmd)
+	dataStockV3Cmd.AddCommand(stockV3LatestQuotesCmd)
+	dataStockV3Cmd.AddCommand(stockV3LatestTradesCmd)
+	dataStockV3Cmd.AddCommand(stockV3QuotesCmd)
+	dataStockV3Cmd.AddCommand(stockV3SnapshotsCmd)
+	dataStockV3Cmd.AddCommand(stockV3TradesCmd)
 	watchlistCmd.AddCommand(updateWatchlistByIDCmd)
 	watchlistCmd.AddCommand(updateWatchlistByNameCmd)
 	walletWhitelistCmd.AddCommand(updateWhitelistedAddressTravelRuleInfoCmd)

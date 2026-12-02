@@ -1,4 +1,5 @@
 bin/
+.tools/
 dist/
 man/
 .scratch/

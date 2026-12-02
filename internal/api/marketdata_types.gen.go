@@ -12,6 +12,8 @@ type CryptoHistoricalLoc string
 
 type CryptoLatestLoc string
 
+type CryptoTakerSide string
+
 type DataQuality string
 
 type MarketType string
@@ -22,11 +24,19 @@ type Region string
 
 type Sort string
 
+type StockAdjustment string
+
 type StockHistoricalFeed string
 
 type StockLatestFeed string
 
 type StockTape string
+
+type StockTradeUpdate string
+
+type StockV3HistoricalFeed string
+
+type StockV3LatestFeed string
 
 type CaEventBase struct {
 	ID          string `json:"id"`
@@ -188,11 +198,11 @@ type CryptoSnapshotsResp struct {
 }
 
 type CryptoTrade struct {
-	I   int     `json:"i"`
-	P   float64 `json:"p"`
-	S   float64 `json:"s"`
-	T   string  `json:"t"`
-	Tks string  `json:"tks"`
+	I   int             `json:"i"`
+	P   float64         `json:"p"`
+	S   float64         `json:"s"`
+	T   string          `json:"t"`
+	Tks CryptoTakerSide `json:"tks"`
 }
 
 type CryptoTradesResp struct {
@@ -227,22 +237,6 @@ type FixedIncomeQuote struct {
 	Bytm float64 `json:"bytm"`
 	Bytw float64 `json:"bytw"`
 	T    string  `json:"t"`
-}
-
-type ForexLatestRatesResp struct {
-	Rates map[string]ForexRate `json:"rates"`
-}
-
-type ForexRate struct {
-	Ap float64 `json:"ap"`
-	Bp float64 `json:"bp"`
-	Mp float64 `json:"mp"`
-	T  string  `json:"t"`
-}
-
-type ForexRatesResp struct {
-	NextPageToken string                 `json:"next_page_token"`
-	Rates         map[string][]ForexRate `json:"rates"`
 }
 
 type ForwardSplit struct {
@@ -658,14 +652,14 @@ type StockSnapshot struct {
 }
 
 type StockTrade struct {
-	C []string  `json:"c"`
-	I int       `json:"i"`
-	P float64   `json:"p"`
-	S int       `json:"s"`
-	T string    `json:"t"`
-	U string    `json:"u,omitempty"`
-	X string    `json:"x"`
-	Z StockTape `json:"z"`
+	C []string         `json:"c"`
+	I int              `json:"i"`
+	P float64          `json:"p"`
+	S int              `json:"s"`
+	T string           `json:"t"`
+	U StockTradeUpdate `json:"u,omitempty"`
+	X string           `json:"x"`
+	Z StockTape        `json:"z"`
 }
 
 type StockTradesResp struct {
@@ -679,6 +673,72 @@ type StockTradesRespSingle struct {
 	NextPageToken string       `json:"next_page_token"`
 	Symbol        string       `json:"symbol"`
 	Trades        []StockTrade `json:"trades"`
+}
+
+type StockV3Bar struct {
+	C  string `json:"c"`
+	H  string `json:"h"`
+	L  string `json:"l"`
+	N  string `json:"n"`
+	O  string `json:"o"`
+	T  string `json:"t"`
+	V  string `json:"v"`
+	Vw string `json:"vw"`
+}
+
+type StockV3BarsResp struct {
+	Bars          map[string][]StockV3Bar `json:"bars"`
+	NextPageToken string                  `json:"next_page_token"`
+}
+
+type StockV3LatestBarsResp struct {
+	Bars map[string]StockV3Bar `json:"bars"`
+}
+
+type StockV3LatestQuotesResp struct {
+	Quotes map[string]StockV3Quote `json:"quotes"`
+}
+
+type StockV3LatestTradesResp struct {
+	Trades map[string]StockV3Trade `json:"trades"`
+}
+
+type StockV3Quote struct {
+	Ap string `json:"ap"`
+	As string `json:"as"`
+	Bp string `json:"bp"`
+	Bs string `json:"bs"`
+	T  string `json:"t"`
+}
+
+type StockV3QuotesResp struct {
+	NextPageToken string                    `json:"next_page_token"`
+	Quotes        map[string][]StockV3Quote `json:"quotes"`
+}
+
+type StockV3Snapshot struct {
+	DailyBar     *StockV3Bar   `json:"daily_bar,omitempty"`
+	LatestQuote  *StockV3Quote `json:"latest_quote,omitempty"`
+	LatestTrade  *StockV3Trade `json:"latest_trade,omitempty"`
+	MinuteBar    *StockV3Bar   `json:"minute_bar,omitempty"`
+	PrevDailyBar *StockV3Bar   `json:"prev_daily_bar,omitempty"`
+}
+
+type StockV3SnapshotsResp struct {
+	Snapshots map[string]StockV3Snapshot `json:"snapshots"`
+}
+
+type StockV3Trade struct {
+	I string `json:"i,omitempty"`
+	M string `json:"m"`
+	P string `json:"p"`
+	S string `json:"s"`
+	T string `json:"t"`
+}
+
+type StockV3TradesResp struct {
+	NextPageToken string                    `json:"next_page_token"`
+	Trades        map[string][]StockV3Trade `json:"trades"`
 }
 
 type UnitSplit struct {

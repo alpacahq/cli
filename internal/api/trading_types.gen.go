@@ -6,6 +6,8 @@ type AccountStatus string
 
 type ActivityType string
 
+type ActivityTypeFilter string
+
 type AssetAttribute string
 
 type AssetClass string
@@ -15,6 +17,8 @@ type CorporateActionCaType string
 type CryptoChain string
 
 type CryptoTransferStatus string
+
+type EventOutcome string
 
 type Exchange string
 
@@ -38,6 +42,8 @@ type OrderStatus string
 
 type OrderType string
 
+type PortfolioHistoryTimeframe string
+
 type PositionIntent string
 
 type TimeInForce string
@@ -49,6 +55,8 @@ type TokenizationNetwork string
 type TokenizationRequestStatus string
 
 type TokenizationRequestType string
+
+type TokenizationTransferStatus string
 
 type TransferDirection string
 
@@ -106,36 +114,45 @@ type AccountConfigurations struct {
 	TradeConfirmEmail       string `json:"trade_confirm_email,omitempty"`
 }
 
+type ActivityEventV2Asset struct {
+	Cusip  string `json:"cusip,omitempty"`
+	ID     string `json:"id,omitempty"`
+	Isin   string `json:"isin,omitempty"`
+	Symbol string `json:"symbol,omitempty"`
+}
+
 type ActivityEventV2CommonFields struct {
-	ActivitySubtype string `json:"activity_subtype,omitempty"`
-	ActivityType    string `json:"activity_type"`
-	At              string `json:"at"`
-	Currency        string `json:"currency"`
-	EventID         string `json:"event_id"`
-	ExecutedAt      string `json:"executed_at"`
-	NetAmount       string `json:"net_amount,omitempty"`
-	PreviousID      string `json:"previous_id,omitempty"`
-	Price           string `json:"price,omitempty"`
-	Qty             string `json:"qty,omitempty"`
-	RefID           string `json:"ref_id"`
-	SettleDate      string `json:"settle_date"`
-	Status          string `json:"status"`
-	SwapFeeBps      string `json:"swap_fee_bps,omitempty"`
-	SwapRate        string `json:"swap_rate,omitempty"`
+	ActivitySubtype string                `json:"activity_subtype,omitempty"`
+	ActivityType    string                `json:"activity_type"`
+	Asset           *ActivityEventV2Asset `json:"asset,omitempty"`
+	At              string                `json:"at"`
+	Currency        string                `json:"currency"`
+	EventID         string                `json:"event_id"`
+	ExecutedAt      string                `json:"executed_at"`
+	NetAmount       string                `json:"net_amount,omitempty"`
+	PreviousID      string                `json:"previous_id,omitempty"`
+	Price           string                `json:"price,omitempty"`
+	Qty             string                `json:"qty,omitempty"`
+	RefID           string                `json:"ref_id"`
+	SettleDate      string                `json:"settle_date"`
+	Status          string                `json:"status"`
+	SwapFeeBps      string                `json:"swap_fee_bps,omitempty"`
+	SwapRate        string                `json:"swap_rate,omitempty"`
 }
 
 type ActivityV2DetailTRD struct {
-	AssetID       string `json:"asset_id"`
-	ClientOrderID string `json:"client_order_id,omitempty"`
-	Commission    string `json:"commission,omitempty"`
-	CumQty        string `json:"cum_qty"`
-	Cusip         string `json:"cusip,omitempty"`
-	ExecutionType string `json:"execution_type"`
-	LeavesQty     string `json:"leaves_qty"`
-	OrderID       string `json:"order_id"`
-	OrderStatus   string `json:"order_status"`
-	Side          string `json:"side"`
-	Symbol        string `json:"symbol"`
+	AssetID            string `json:"asset_id"`
+	ClientOrderID      string `json:"client_order_id,omitempty"`
+	Commission         string `json:"commission,omitempty"`
+	CumQty             string `json:"cum_qty"`
+	Cusip              string `json:"cusip,omitempty"`
+	ExecutionType      string `json:"execution_type"`
+	LeavesQty          string `json:"leaves_qty"`
+	OrderID            string `json:"order_id"`
+	OrderStatus        string `json:"order_status"`
+	SettlementCurrency string `json:"settlement_currency,omitempty"`
+	Side               string `json:"side"`
+	Symbol             string `json:"symbol"`
 }
 
 type AddAssetToWatchlistRequest struct {
@@ -176,6 +193,16 @@ type Assets struct {
 type CanceledOrderResponse struct {
 	ID     string `json:"id,omitempty"`
 	Status int    `json:"status,omitempty"`
+}
+
+type ClosePositionError struct {
+	Available      string `json:"available,omitempty"`
+	Code           int    `json:"code"`
+	ExistingQty    string `json:"existing_qty,omitempty"`
+	HeldForOptions string `json:"held_for_options,omitempty"`
+	HeldForOrders  string `json:"held_for_orders,omitempty"`
+	Message        string `json:"message"`
+	Symbol         string `json:"symbol,omitempty"`
 }
 
 type CommonAcatActivityV2 struct {
@@ -329,6 +356,8 @@ type CreateLocateRequest struct {
 type CreateOrderRequest struct {
 	AdvancedInstructions *AdvancedInstructions `json:"advanced_instructions,omitempty"`
 	ClientOrderID        string                `json:"client_order_id,omitempty"`
+	EventOutcome         EventOutcome          `json:"event_outcome,omitempty"`
+	ExpiresAt            string                `json:"expires_at,omitempty"`
 	ExtendedHours        bool                  `json:"extended_hours,omitempty"`
 	Legs                 []MLegOrderLeg        `json:"legs,omitempty"`
 	LimitPrice           string                `json:"limit_price,omitempty"`
@@ -501,6 +530,7 @@ type Order struct {
 	CanceledAt     *string        `json:"canceled_at,omitempty"`
 	ClientOrderID  string         `json:"client_order_id,omitempty"`
 	CreatedAt      string         `json:"created_at,omitempty"`
+	EventOutcome   EventOutcome   `json:"event_outcome,omitempty"`
 	ExpiredAt      *string        `json:"expired_at,omitempty"`
 	ExpiresAt      string         `json:"expires_at,omitempty"`
 	ExtendedHours  bool           `json:"extended_hours,omitempty"`
@@ -585,14 +615,14 @@ type PatchOrderRequest struct {
 }
 
 type PortfolioHistory struct {
-	BaseValue     *float64             `json:"base_value"`
-	BaseValueAsof string               `json:"base_value_asof,omitempty"`
-	Cashflow      map[string][]float64 `json:"cashflow,omitempty"`
-	Equity        []float64            `json:"equity"`
-	ProfitLoss    []float64            `json:"profit_loss"`
-	ProfitLossPct []float64            `json:"profit_loss_pct"`
-	Timeframe     string               `json:"timeframe"`
-	Timestamp     []int                `json:"timestamp"`
+	BaseValue     *float64                  `json:"base_value"`
+	BaseValueAsof string                    `json:"base_value_asof,omitempty"`
+	Cashflow      map[string][]float64      `json:"cashflow,omitempty"`
+	Equity        []float64                 `json:"equity"`
+	ProfitLoss    []float64                 `json:"profit_loss"`
+	ProfitLossPct []float64                 `json:"profit_loss_pct"`
+	Timeframe     PortfolioHistoryTimeframe `json:"timeframe"`
+	Timestamp     []int                     `json:"timestamp"`
 }
 
 type PortfolioHistoryError struct {
@@ -609,6 +639,7 @@ type Position struct {
 	ChangeToday            string              `json:"change_today"`
 	CostBasis              string              `json:"cost_basis"`
 	CurrentPrice           string              `json:"current_price"`
+	EventOutcome           EventOutcome        `json:"event_outcome,omitempty"`
 	Exchange               ExchangeForPosition `json:"exchange"`
 	LastdayPrice           string              `json:"lastday_price"`
 	MarketValue            string              `json:"market_value"`
@@ -626,7 +657,7 @@ type Position struct {
 }
 
 type PositionClosedResponse struct {
-	Body   *Order `json:"body,omitempty"`
+	Body   any    `json:"body,omitempty"`
 	Status int    `json:"status"`
 	Symbol string `json:"symbol"`
 }
@@ -639,6 +670,7 @@ type SearchVASPsResponse struct {
 }
 
 type TokenizationMintRequest struct {
+	ClientRequestID  string              `json:"client_request_id,omitempty"`
 	Issuer           TokenizationIssuer  `json:"issuer"`
 	Network          TokenizationNetwork `json:"network"`
 	Qty              string              `json:"qty"`
@@ -647,6 +679,7 @@ type TokenizationMintRequest struct {
 }
 
 type TokenizationMintResponse struct {
+	ClientRequestID       string                    `json:"client_request_id,omitempty"`
 	CreatedAt             string                    `json:"created_at"`
 	Issuer                TokenizationIssuer        `json:"issuer"`
 	Network               TokenizationNetwork       `json:"network"`
@@ -658,23 +691,26 @@ type TokenizationMintResponse struct {
 }
 
 type TokenizationRequest struct {
-	ClientAccountID         string                    `json:"client_account_id,omitempty"`
-	ClientExternalAccountID string                    `json:"client_external_account_id,omitempty"`
-	ClientRequestID         string                    `json:"client_request_id,omitempty"`
-	CreatedAt               string                    `json:"created_at"`
-	Fees                    *string                   `json:"fees,omitempty"`
-	Issuer                  TokenizationIssuer        `json:"issuer"`
-	IssuerRequestID         *string                   `json:"issuer_request_id,omitempty"`
-	Network                 TokenizationNetwork       `json:"network"`
-	Qty                     string                    `json:"qty"`
-	Status                  TokenizationRequestStatus `json:"status"`
-	TokenSymbol             string                    `json:"token_symbol"`
-	TokenizationRequestID   string                    `json:"tokenization_request_id"`
-	TxHash                  *string                   `json:"tx_hash,omitempty"`
-	Type                    TokenizationRequestType   `json:"type"`
-	UnderlyingSymbol        string                    `json:"underlying_symbol"`
-	UpdatedAt               *string                   `json:"updated_at,omitempty"`
-	WalletAddress           string                    `json:"wallet_address"`
+	Account                 string                     `json:"account,omitempty"`
+	ClientAccountID         string                     `json:"client_account_id,omitempty"`
+	ClientExternalAccountID string                     `json:"client_external_account_id,omitempty"`
+	ClientRequestID         string                     `json:"client_request_id,omitempty"`
+	CreatedAt               string                     `json:"created_at"`
+	Fees                    *string                    `json:"fees,omitempty"`
+	Issuer                  TokenizationIssuer         `json:"issuer"`
+	IssuerAccount           string                     `json:"issuer_account,omitempty"`
+	IssuerRequestID         *string                    `json:"issuer_request_id,omitempty"`
+	Network                 TokenizationNetwork        `json:"network"`
+	Qty                     string                     `json:"qty"`
+	Status                  TokenizationRequestStatus  `json:"status"`
+	TokenSymbol             string                     `json:"token_symbol"`
+	TokenizationRequestID   string                     `json:"tokenization_request_id"`
+	TransferStatus          TokenizationTransferStatus `json:"transfer_status,omitempty"`
+	TxHash                  *string                    `json:"tx_hash,omitempty"`
+	Type                    TokenizationRequestType    `json:"type"`
+	UnderlyingSymbol        string                     `json:"underlying_symbol"`
+	UpdatedAt               *string                    `json:"updated_at,omitempty"`
+	WalletAddress           string                     `json:"wallet_address"`
 }
 
 type TradingActivities struct {

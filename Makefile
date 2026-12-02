@@ -1,6 +1,9 @@
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 LDFLAGS := -ldflags "-s -w -X main.version=$(VERSION)"
 BINARY := alpaca
+GOLANGCI_LINT_VERSION := 2.15.0
+TOOLS_DIR := $(CURDIR)/.tools
+GOLANGCI_LINT := $(TOOLS_DIR)/golangci-lint-$(GOLANGCI_LINT_VERSION)
 
 SPECS_URL := https://docs.alpaca.markets/openapi
 SPEC_TRADING := api/specs/trading-api.json
@@ -22,8 +25,13 @@ check: lint test build
 test-integration:
 	go test -v -tags integration -count=1 -timeout 5m ./test/integration/...
 
-lint:
-	golangci-lint run ./...
+lint: $(GOLANGCI_LINT)
+	$(GOLANGCI_LINT) run ./...
+
+$(GOLANGCI_LINT):
+	@mkdir -p $(TOOLS_DIR)
+	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b $(TOOLS_DIR) v$(GOLANGCI_LINT_VERSION)
+	mv $(TOOLS_DIR)/golangci-lint $(GOLANGCI_LINT)
 
 clean:
 	rm -rf bin/

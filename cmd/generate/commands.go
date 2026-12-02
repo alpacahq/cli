@@ -77,13 +77,16 @@ var cmdParents = map[string]parentDef{
 	},
 	"data": {
 		use: "data", short: "Access market data",
-		long: "Historical and real-time market data for stocks, crypto, options, forex, and fixed income. Includes bars, quotes, trades, snapshots, auctions, screeners, and news.",
+		long: "Historical and real-time market data for US and international stocks, crypto, options, and fixed income. Includes bars, quotes, trades, snapshots, auctions, screeners, and news.",
 	},
 	"dataOption": {
 		use: "option", short: "Options market data", parent: "data",
 		long: "Bars, trades, snapshots, chains, latest quotes, and exchange/condition reference data for options.",
 	},
-	"dataForex": {use: "forex", short: "Foreign exchange rate data", parent: "data"},
+	"dataStockV3": {
+		use: "stock-v3", short: "International stock market data", parent: "data",
+		long: "Bars, quotes, trades, and snapshots for non-US stocks. Symbols use TICKER:MIC and every feed requires a subscription.",
+	},
 	"dataFixedIncome": {
 		use: "fixed-income", short: "Fixed income market data", parent: "data",
 		long: "Latest prices and quotes for fixed income securities identified by ISIN.",
@@ -536,21 +539,6 @@ var cmdRegistry = map[string]cmdDef{
 		examples: "  alpaca data option conditions --ticktype trade",
 	},
 
-	// --- data: forex ---
-	"Rates": {
-		parent: "dataForex",
-		use:    "rates",
-
-		examples: `  alpaca data forex rates --currency-pairs EUR/USD,GBP/USD --start 2025-01-01
-  alpaca data forex rates --currency-pairs USD/JPY --timeframe 1Hour`,
-	},
-	"LatestRates": {
-		parent: "dataForex",
-		use:    "latest",
-
-		examples: "  alpaca data forex latest --currency-pairs EUR/USD,GBP/USD",
-	},
-
 	// --- data: fixed income ---
 	"FixedIncomeLatestPrices": {
 		parent: "dataFixedIncome",
@@ -677,6 +665,47 @@ var cmdRegistry = map[string]cmdDef{
 		use:    "latest-trades",
 
 		examples: "  alpaca data latest-trades --symbols AAPL,MSFT",
+	},
+
+	// --- data: stock v3 (international feeds) ---
+	"StockV3Bars": {
+		parent: "dataStockV3",
+		use:    "bars",
+		examples: `  alpaca data stock-v3 bars --feed xlon --symbols VOD:XLON --start 2025-01-01 --timeframe 1Day
+  alpaca data stock-v3 bars --feed xetr --symbols BMW:XETR,SAP:XETR --start 2025-01-01 --end 2025-06-01 --timeframe 1Day`,
+	},
+	"StockV3Quotes": {
+		parent: "dataStockV3",
+		use:    "quotes",
+		examples: `  alpaca data stock-v3 quotes --feed euroctp --symbols ENI:XMIL --start 2025-01-01
+  alpaca data stock-v3 quotes --feed xlon --symbols VOD:XLON --start 2025-01-01 --end 2025-01-31 --page-size 50`,
+	},
+	"StockV3Trades": {
+		parent: "dataStockV3",
+		use:    "trades",
+		examples: `  alpaca data stock-v3 trades --feed xetr --symbols BMW:XETR --start 2025-01-01
+  alpaca data stock-v3 trades --feed euroctp --symbols BMW:XETR --start 2025-01-01 --page-size 100`,
+	},
+	"StockV3Snapshots": {
+		parent: "dataStockV3",
+		use:    "snapshots",
+		examples: `  alpaca data stock-v3 snapshots --feed euroctp --symbols BMW:XETR
+  alpaca data stock-v3 snapshots --feed xlon --symbols VOD:XLON`,
+	},
+	"StockV3LatestBars": {
+		parent:   "dataStockV3",
+		use:      "latest-bars",
+		examples: "  alpaca data stock-v3 latest-bars --feed euroctp --symbols BMW:XETR",
+	},
+	"StockV3LatestQuotes": {
+		parent:   "dataStockV3",
+		use:      "latest-quotes",
+		examples: "  alpaca data stock-v3 latest-quotes --feed xlon --symbols VOD:XLON",
+	},
+	"StockV3LatestTrades": {
+		parent:   "dataStockV3",
+		use:      "latest-trades",
+		examples: "  alpaca data stock-v3 latest-trades --feed xetr --symbols BMW:XETR",
 	},
 
 	// --- data: crypto ---

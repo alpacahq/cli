@@ -241,7 +241,7 @@ Use `--help-all` to find the right command. Use `<command> --help` for flag deta
 
 ## Pagination
 
-Data commands return one page by default. Use `--limit` to control page size and `--page-token` to fetch subsequent pages:
+Data commands return one page by default. Use `--limit` to control page size and `--page-token` to fetch subsequent pages. International stock history (`data stock-v3`) uses `--page-size` instead of `--limit`; symbols are `TICKER:MIC` and `--feed` is required.
 
 ```bash
 alpaca data bars --symbol AAPL --start 2025-01-01 --limit 500

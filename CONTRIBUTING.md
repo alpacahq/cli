@@ -69,7 +69,7 @@ Use clear, descriptive commit messages and pull request titles. Conventional Com
 
 - Go, using the version declared in [`go.mod`](./go.mod).
 - `make` for the repository's documented convenience targets.
-- [`golangci-lint`](https://golangci-lint.run/) v2.11.4 for `make lint`, matching the version pinned in CI.
+- `make lint` downloads [golangci-lint](https://golangci-lint.run/) v2.15.0 into `.tools/` on first run. That is the version pinned in CI, and it can read the Go 1.27 standard library.
 - Alpaca paper trading credentials when running the integration tests.
 - `curl` and `python3` when running `make spec-update`.
 - Optionally, [`oasdiff`](https://github.com/oasdiff/oasdiff) for `make spec-check`.
@@ -149,7 +149,7 @@ If a command hits the Alpaca API and returns API data, it emits JSON. If it mana
 - Use flat tests for independent calls and sub-tests only for sequential chains that depend on prior state.
 - Use the existing helpers (`alpaca()`, `alpacaFail()`, `parseJSONMap()`, `requireFields()`, `daysAgo()`, `pollFor()`) instead of reinventing them.
 - Give each parallel test a unique symbol with `submitTestOrder(t, "SYMBOL")`. The Alpaca API rejects orders as a potential wash trade when buy and sell orders coexist on the same symbol, and bracket orders create sell-side child legs.
-- Some endpoints are unavailable on paper trading (wallet, forex, logo, and tokenization). Don't write tests that require them without a compatible test account.
+- Some endpoints are unavailable on paper trading (wallet, logo, tokenization, and stock-v3 feeds). Don't write tests that require them without a compatible test account.
 - Keep one file per feature area, such as `order_test.go` or `data_stock_test.go`. Cross-cutting end-to-end flows go in `e2e_test.go`.
 
 ### Documentation

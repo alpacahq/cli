@@ -41,16 +41,6 @@ func (c *MarketDataClient) FixedIncomeLatestQuotes(params url.Values) (*FixedInc
 	return unmarshal[FixedIncomeLatestQuotesResp](c.Raw.Do("GET", c.baseURL, "/v1beta1/fixed_income/latest/quotes", params, nil))
 }
 
-// LatestRates — Latest rates for currency pairs
-func (c *MarketDataClient) LatestRates(params url.Values) (*ForexLatestRatesResp, error) {
-	return unmarshal[ForexLatestRatesResp](c.Raw.Do("GET", c.baseURL, "/v1beta1/forex/latest/rates", params, nil))
-}
-
-// Rates — Historical rates for currency pairs
-func (c *MarketDataClient) Rates(params url.Values) (*ForexRatesResp, error) {
-	return unmarshal[ForexRatesResp](c.Raw.Do("GET", c.baseURL, "/v1beta1/forex/rates", params, nil))
-}
-
 // Logos — Logos
 func (c *MarketDataClient) Logos(Symbol string, params url.Values) (json.RawMessage, error) {
 	return c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v1beta1/logos/%s", url.PathEscape(Symbol)), params, nil)
@@ -152,91 +142,126 @@ func (c *MarketDataClient) CryptoTrades(Loc string, params url.Values) (*CryptoT
 }
 
 // StockAuctions — Historical auctions
-func (c *MarketDataClient) StockAuctions(params url.Values) (*StockAuctionsResp, error) {
-	return unmarshal[StockAuctionsResp](c.Raw.Do("GET", c.baseURL, "/v2/stocks/auctions", params, nil))
+func (c *MarketDataClient) StockAuctions(params url.Values, headers http.Header) (*StockAuctionsResp, error) {
+	return unmarshal[StockAuctionsResp](c.Raw.DoWithHeaders("GET", c.baseURL, "/v2/stocks/auctions", params, headers, nil))
 }
 
 // StockBars — Historical bars
-func (c *MarketDataClient) StockBars(params url.Values) (*StockBarsResp, error) {
-	return unmarshal[StockBarsResp](c.Raw.Do("GET", c.baseURL, "/v2/stocks/bars", params, nil))
+func (c *MarketDataClient) StockBars(params url.Values, headers http.Header) (*StockBarsResp, error) {
+	return unmarshal[StockBarsResp](c.Raw.DoWithHeaders("GET", c.baseURL, "/v2/stocks/bars", params, headers, nil))
 }
 
 // StockLatestBars — Latest bars
-func (c *MarketDataClient) StockLatestBars(params url.Values) (*StockLatestBarsResp, error) {
-	return unmarshal[StockLatestBarsResp](c.Raw.Do("GET", c.baseURL, "/v2/stocks/bars/latest", params, nil))
+func (c *MarketDataClient) StockLatestBars(params url.Values, headers http.Header) (*StockLatestBarsResp, error) {
+	return unmarshal[StockLatestBarsResp](c.Raw.DoWithHeaders("GET", c.baseURL, "/v2/stocks/bars/latest", params, headers, nil))
 }
 
 // StockMetaConditions — Condition codes
-func (c *MarketDataClient) StockMetaConditions(Ticktype string, params url.Values) (json.RawMessage, error) {
-	return c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v2/stocks/meta/conditions/%s", url.PathEscape(Ticktype)), params, nil)
+func (c *MarketDataClient) StockMetaConditions(Ticktype string, params url.Values, headers http.Header) (json.RawMessage, error) {
+	return c.Raw.DoWithHeaders("GET", c.baseURL, fmt.Sprintf("/v2/stocks/meta/conditions/%s", url.PathEscape(Ticktype)), params, headers, nil)
 }
 
 // StockMetaExchanges — Exchange codes
-func (c *MarketDataClient) StockMetaExchanges() (json.RawMessage, error) {
-	return c.Raw.Do("GET", c.baseURL, "/v2/stocks/meta/exchanges", nil, nil)
+func (c *MarketDataClient) StockMetaExchanges(headers http.Header) (json.RawMessage, error) {
+	return c.Raw.DoWithHeaders("GET", c.baseURL, "/v2/stocks/meta/exchanges", nil, headers, nil)
 }
 
 // StockQuotes — Historical quotes
-func (c *MarketDataClient) StockQuotes(params url.Values) (*StockQuotesResp, error) {
-	return unmarshal[StockQuotesResp](c.Raw.Do("GET", c.baseURL, "/v2/stocks/quotes", params, nil))
+func (c *MarketDataClient) StockQuotes(params url.Values, headers http.Header) (*StockQuotesResp, error) {
+	return unmarshal[StockQuotesResp](c.Raw.DoWithHeaders("GET", c.baseURL, "/v2/stocks/quotes", params, headers, nil))
 }
 
 // StockLatestQuotes — Latest quotes
-func (c *MarketDataClient) StockLatestQuotes(params url.Values) (*StockLatestQuotesResp, error) {
-	return unmarshal[StockLatestQuotesResp](c.Raw.Do("GET", c.baseURL, "/v2/stocks/quotes/latest", params, nil))
+func (c *MarketDataClient) StockLatestQuotes(params url.Values, headers http.Header) (*StockLatestQuotesResp, error) {
+	return unmarshal[StockLatestQuotesResp](c.Raw.DoWithHeaders("GET", c.baseURL, "/v2/stocks/quotes/latest", params, headers, nil))
 }
 
 // StockSnapshots — Snapshots
-func (c *MarketDataClient) StockSnapshots(params url.Values) (json.RawMessage, error) {
-	return c.Raw.Do("GET", c.baseURL, "/v2/stocks/snapshots", params, nil)
+func (c *MarketDataClient) StockSnapshots(params url.Values, headers http.Header) (json.RawMessage, error) {
+	return c.Raw.DoWithHeaders("GET", c.baseURL, "/v2/stocks/snapshots", params, headers, nil)
 }
 
 // StockTrades — Historical trades
-func (c *MarketDataClient) StockTrades(params url.Values) (*StockTradesResp, error) {
-	return unmarshal[StockTradesResp](c.Raw.Do("GET", c.baseURL, "/v2/stocks/trades", params, nil))
+func (c *MarketDataClient) StockTrades(params url.Values, headers http.Header) (*StockTradesResp, error) {
+	return unmarshal[StockTradesResp](c.Raw.DoWithHeaders("GET", c.baseURL, "/v2/stocks/trades", params, headers, nil))
 }
 
 // StockLatestTrades — Latest trades
-func (c *MarketDataClient) StockLatestTrades(params url.Values) (*StockLatestTradesResp, error) {
-	return unmarshal[StockLatestTradesResp](c.Raw.Do("GET", c.baseURL, "/v2/stocks/trades/latest", params, nil))
+func (c *MarketDataClient) StockLatestTrades(params url.Values, headers http.Header) (*StockLatestTradesResp, error) {
+	return unmarshal[StockLatestTradesResp](c.Raw.DoWithHeaders("GET", c.baseURL, "/v2/stocks/trades/latest", params, headers, nil))
 }
 
 // StockAuctionSingle — Historical auctions (single)
-func (c *MarketDataClient) StockAuctionSingle(Symbol string, params url.Values) (*StockAuctionsRespSingle, error) {
-	return unmarshal[StockAuctionsRespSingle](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/auctions", url.PathEscape(Symbol)), params, nil))
+func (c *MarketDataClient) StockAuctionSingle(Symbol string, params url.Values, headers http.Header) (*StockAuctionsRespSingle, error) {
+	return unmarshal[StockAuctionsRespSingle](c.Raw.DoWithHeaders("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/auctions", url.PathEscape(Symbol)), params, headers, nil))
 }
 
 // StockBarSingle — Historical bars (single symbol)
-func (c *MarketDataClient) StockBarSingle(Symbol string, params url.Values) (*StockBarsRespSingle, error) {
-	return unmarshal[StockBarsRespSingle](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/bars", url.PathEscape(Symbol)), params, nil))
+func (c *MarketDataClient) StockBarSingle(Symbol string, params url.Values, headers http.Header) (*StockBarsRespSingle, error) {
+	return unmarshal[StockBarsRespSingle](c.Raw.DoWithHeaders("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/bars", url.PathEscape(Symbol)), params, headers, nil))
 }
 
 // StockLatestBarSingle — Latest bar (single symbol)
-func (c *MarketDataClient) StockLatestBarSingle(Symbol string, params url.Values) (*StockLatestBarsRespSingle, error) {
-	return unmarshal[StockLatestBarsRespSingle](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/bars/latest", url.PathEscape(Symbol)), params, nil))
+func (c *MarketDataClient) StockLatestBarSingle(Symbol string, params url.Values, headers http.Header) (*StockLatestBarsRespSingle, error) {
+	return unmarshal[StockLatestBarsRespSingle](c.Raw.DoWithHeaders("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/bars/latest", url.PathEscape(Symbol)), params, headers, nil))
 }
 
 // StockQuoteSingle — Historical quotes (single symbol)
-func (c *MarketDataClient) StockQuoteSingle(Symbol string, params url.Values) (*StockQuotesRespSingle, error) {
-	return unmarshal[StockQuotesRespSingle](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/quotes", url.PathEscape(Symbol)), params, nil))
+func (c *MarketDataClient) StockQuoteSingle(Symbol string, params url.Values, headers http.Header) (*StockQuotesRespSingle, error) {
+	return unmarshal[StockQuotesRespSingle](c.Raw.DoWithHeaders("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/quotes", url.PathEscape(Symbol)), params, headers, nil))
 }
 
 // StockLatestQuoteSingle — Latest quote (single symbol)
-func (c *MarketDataClient) StockLatestQuoteSingle(Symbol string, params url.Values) (*StockLatestQuotesRespSingle, error) {
-	return unmarshal[StockLatestQuotesRespSingle](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/quotes/latest", url.PathEscape(Symbol)), params, nil))
+func (c *MarketDataClient) StockLatestQuoteSingle(Symbol string, params url.Values, headers http.Header) (*StockLatestQuotesRespSingle, error) {
+	return unmarshal[StockLatestQuotesRespSingle](c.Raw.DoWithHeaders("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/quotes/latest", url.PathEscape(Symbol)), params, headers, nil))
 }
 
 // StockSnapshotSingle — Snapshot (single symbol)
-func (c *MarketDataClient) StockSnapshotSingle(Symbol string, params url.Values) (json.RawMessage, error) {
-	return c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/snapshot", url.PathEscape(Symbol)), params, nil)
+func (c *MarketDataClient) StockSnapshotSingle(Symbol string, params url.Values, headers http.Header) (json.RawMessage, error) {
+	return c.Raw.DoWithHeaders("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/snapshot", url.PathEscape(Symbol)), params, headers, nil)
 }
 
 // StockTradeSingle — Historical trades (single symbol)
-func (c *MarketDataClient) StockTradeSingle(Symbol string, params url.Values) (*StockTradesRespSingle, error) {
-	return unmarshal[StockTradesRespSingle](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/trades", url.PathEscape(Symbol)), params, nil))
+func (c *MarketDataClient) StockTradeSingle(Symbol string, params url.Values, headers http.Header) (*StockTradesRespSingle, error) {
+	return unmarshal[StockTradesRespSingle](c.Raw.DoWithHeaders("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/trades", url.PathEscape(Symbol)), params, headers, nil))
 }
 
 // StockLatestTradeSingle — Latest trade (single symbol)
-func (c *MarketDataClient) StockLatestTradeSingle(Symbol string, params url.Values) (*StockLatestTradesRespSingle, error) {
-	return unmarshal[StockLatestTradesRespSingle](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/trades/latest", url.PathEscape(Symbol)), params, nil))
+func (c *MarketDataClient) StockLatestTradeSingle(Symbol string, params url.Values, headers http.Header) (*StockLatestTradesRespSingle, error) {
+	return unmarshal[StockLatestTradesRespSingle](c.Raw.DoWithHeaders("GET", c.baseURL, fmt.Sprintf("/v2/stocks/%s/trades/latest", url.PathEscape(Symbol)), params, headers, nil))
+}
+
+// StockV3Bars — Historical bars
+func (c *MarketDataClient) StockV3Bars(Feed string, params url.Values) (*StockV3BarsResp, error) {
+	return unmarshal[StockV3BarsResp](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v3/stocks/%s/bars", url.PathEscape(Feed)), params, nil))
+}
+
+// StockV3LatestBars — Latest bars
+func (c *MarketDataClient) StockV3LatestBars(Feed string, params url.Values) (*StockV3LatestBarsResp, error) {
+	return unmarshal[StockV3LatestBarsResp](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v3/stocks/%s/latest/bars", url.PathEscape(Feed)), params, nil))
+}
+
+// StockV3LatestQuotes — Latest quotes
+func (c *MarketDataClient) StockV3LatestQuotes(Feed string, params url.Values) (*StockV3LatestQuotesResp, error) {
+	return unmarshal[StockV3LatestQuotesResp](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v3/stocks/%s/latest/quotes", url.PathEscape(Feed)), params, nil))
+}
+
+// StockV3LatestTrades — Latest trades
+func (c *MarketDataClient) StockV3LatestTrades(Feed string, params url.Values) (*StockV3LatestTradesResp, error) {
+	return unmarshal[StockV3LatestTradesResp](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v3/stocks/%s/latest/trades", url.PathEscape(Feed)), params, nil))
+}
+
+// StockV3Quotes — Historical quotes
+func (c *MarketDataClient) StockV3Quotes(Feed string, params url.Values) (*StockV3QuotesResp, error) {
+	return unmarshal[StockV3QuotesResp](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v3/stocks/%s/quotes", url.PathEscape(Feed)), params, nil))
+}
+
+// StockV3Snapshots — Snapshots
+func (c *MarketDataClient) StockV3Snapshots(Feed string, params url.Values) (*StockV3SnapshotsResp, error) {
+	return unmarshal[StockV3SnapshotsResp](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v3/stocks/%s/snapshots", url.PathEscape(Feed)), params, nil))
+}
+
+// StockV3Trades — Historical trades
+func (c *MarketDataClient) StockV3Trades(Feed string, params url.Values) (*StockV3TradesResp, error) {
+	return unmarshal[StockV3TradesResp](c.Raw.Do("GET", c.baseURL, fmt.Sprintf("/v3/stocks/%s/trades", url.PathEscape(Feed)), params, nil))
 }
