@@ -42,6 +42,8 @@ alpaca account config set
 alpaca account get
 alpaca account portfolio
   --cashflow-types (string)
+  --date-end (string)
+  --date-start (string)
   --end (string)
   --extended-hours (string)
   --intraday-reporting (string, default=market_hours)

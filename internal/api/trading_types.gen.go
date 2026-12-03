@@ -850,6 +850,8 @@ type CalendarDay struct {
 	Date           string `json:"date"`
 	LunchEnd       string `json:"lunch_end,omitempty"`
 	LunchStart     string `json:"lunch_start,omitempty"`
+	OvernightEnd   string `json:"overnight_end,omitempty"`
+	OvernightStart string `json:"overnight_start,omitempty"`
 	PostEnd        string `json:"post_end,omitempty"`
 	PostStart      string `json:"post_start,omitempty"`
 	PreEnd         string `json:"pre_end,omitempty"`

@@ -10,7 +10,7 @@ var CalendarOp = Op{
 	Example: `  alpaca calendar market --market XNYS --start 2025-01-01`,
 	Flags: []FlagDef{
 		{Name: "end", OASName: "end", Type: "string", Description: "last date to retrieve data for (inclusive). Default: one week from the start date", Source: "query"},
-		{Name: "market", OASName: "market", Type: "string", Description: "market identifier", Completions: []string{"BMO", "BNYM", "BOATS", "CEUX", "CHIX", "HKEX", "IEX", "IEXG", "ISE", "LSE", "MTA", "MTAA", "NASDAQ", "NYSE", "OCEA", "OPRA", "OTC", "OTCM", "SIFMA", "TADAWUL", "XAMS", "XBRU", "XDUB", "XETR", "XETRA", "XHKG", "XLIS", "XLON", "XNAS", "XNYS", "XPAR", "XSAU"}, Required: true, Source: "path"},
+		{Name: "market", OASName: "market", Type: "string", Description: "market identifier", Completions: []string{"BMO", "BNYM", "BOATS", "BOSS", "BRUCE", "CEUX", "CHIX", "FX", "HKEX", "IEX", "IEXG", "ISE", "JPX", "KRX", "LSE", "MTA", "MTAA", "NASDAQ", "NYSE", "OCEA", "OPRA", "OTC", "OTCM", "SIFMA", "TADAWUL", "XADS", "XAMS", "XBRU", "XCSE", "XDFM", "XDUB", "XETR", "XETRA", "XHEL", "XHKG", "XKRX", "XLIS", "XLON", "XMIL", "XNAS", "XNYS", "XOSL", "XPAR", "XSAU", "XSTO", "XTKS"}, Required: true, Source: "path"},
 		{Name: "start", OASName: "start", Type: "string", Description: "first date to retrieve data for (inclusive). Default: today", Source: "query"},
 		{Name: "timezone", OASName: "timezone", Type: "string", Description: "timezone of the times. Default: the timezone of the market", Completions: []string{"UTC"}, Source: "query"},
 	},
@@ -934,10 +934,12 @@ var GetAccountPortfolioHistoryOp = Op{
   alpaca account portfolio --period 1M --timeframe 1D`,
 	Flags: []FlagDef{
 		{Name: "cashflow-types", OASName: "cashflow_types", Type: "string", Description: "cashflow activities to include in the report. One of 'ALL', 'NONE', or a comma-separated list of activity types", Source: "query"},
+		{Name: "date-end", OASName: "date_end", Type: "string", Description: "**Deprecation notice:**\nUse end with an explicit UTC offset", Source: "query"},
+		{Name: "date-start", OASName: "date_start", Type: "string", Description: "**Deprecation notice:**\nUse start with an explicit UTC offset", Source: "query"},
 		{Name: "end", OASName: "end", Type: "string", Description: "last timestamp of the timeseries. e.g. 2021-03-16T18:38:01Z, 2021-03-16T18:38:01-04:00, 2021-03-16, 1615919881", Source: "query"},
-		{Name: "extended-hours", OASName: "extended_hours", Type: "string", Description: "**deprecated**: Users are strongly advised to **rely on the intraday_reporting query parameter** for better control\no...", Source: "query"},
+		{Name: "extended-hours", OASName: "extended_hours", Type: "string", Description: "**Deprecation notice:**\nSuperseded by intraday_reporting.\n\nReplace:\n- extended_hours=true with intraday_reporting=ext...", Source: "query"},
 		{Name: "intraday-reporting", OASName: "intraday_reporting", Type: "string", Default: "market_hours", Description: "for intraday resolutions (<1D) this specifies which timestamps to return data points for:\n\nAllowed values are:\n- **ma...", Completions: []string{"continuous", "extended_hours", "market_hours"}, Source: "query"},
-		{Name: "period", OASName: "period", Type: "string", Description: "total duration of history being requested defined as number + unit. Valid units are: D, W, M, and A (annum). e.g. 7D, 4W, 1M, 1A", Source: "query"},
+		{Name: "period", OASName: "period", Type: "string", Description: "total duration of history being requested defined as number + unit. Valid units are: D, W, M, Y and A (annum). e.g. 7D, 4W, 1M, 1A", Source: "query"},
 		{Name: "pnl-reset", OASName: "pnl_reset", Type: "string", Default: "per_day", Description: "pnl_reset defines how we are calculating the baseline values for Profit And Loss (pnl) for queries with timeframe les...", Completions: []string{"no_reset", "per_day"}, Source: "query"},
 		{Name: "start", OASName: "start", Type: "string", Description: "first timestamp of the timeseries. e.g. 2021-03-16T18:38:01Z, 2021-03-16T18:38:01-04:00, 2021-03-16, 1615919881", Source: "query"},
 		{Name: "timeframe", OASName: "timeframe", Type: "string", Description: "resolution of time window", Completions: []string{"15Min", "1D", "1H", "1Min", "5Min"}, Source: "query"},

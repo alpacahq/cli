@@ -566,7 +566,7 @@
                 }
             },
             "market": {
-                "description": "The market identifier. MIC, BIC, or acronym.\n\nAvailable market codes by region:\n\n**United States**\n- `BMO`: Bank of Montreal. US banking calendar (US operations).\n- `BNYM`: The Bank of New York Mellon. US banking calendar.\n- `BOATS`: Blue Ocean Alternative Trading System. US overnight trading.\n- `IEX`: Investors Exchange. US equities.\n- `IEXG`: Investors Exchange. US equities.\n- `NASDAQ`: National Association of Securities Dealers Automated Quotations. US equities.\n- `NYSE`: New York Stock Exchange. US equities.\n- `OCEA`: BlueOcean ATS. US overnight trading.\n- `OPRA`: Options Price Reporting Authority. US options.\n- `OTC`: Over-The-Counter. US OTC equities.\n- `OTCM`: OTC Markets. US OTC equities.\n- `SIFMA`: Securities Industry and Financial Markets Association. US bonds.\n- `XNAS`: NASDAQ. US equities.\n- `XNYS`: New York Stock Exchange. US equities.\n\n**Europe**\n- `CEUX`: Cboe CEUX Europe. European equities (Cboe Netherlands).\n- `CHIX`: Cboe CHIX Europe. European equities (Cboe UK).\n- `ISE`: Euronext Dublin. Irish equities.\n- `LSE`: London Stock Exchange. UK equities.\n- `MTA`: Euronext Milan. Italian equities.\n- `MTAA`: Euronext Milan. Italian equities.\n- `XAMS`: Euronext Amsterdam. Dutch equities.\n- `XBRU`: Euronext Brussels. Belgian equities.\n- `XDUB`: Euronext Dublin. Irish equities.\n- `XETR`: Frankfurt Stock Exchange. German equities.\n- `XETRA`: Frankfurt Stock Exchange. German equities.\n- `XLIS`: Euronext Lisbon. Portuguese equities.\n- `XLON`: London Stock Exchange. UK equities.\n- `XPAR`: Euronext Paris. French equities.\n\n**Asia & Middle East**\n- `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.\n- `JPX`: Japan Exchange Group. Japanese equities.\n- `TADAWUL`: Saudi Stock Exchange. Saudi equities.\n- `XHKG`: Hong Kong Stock Exchange. Hong Kong equities.\n- `XSAU`: Saudi Stock Exchange. Saudi equities.\n- `XTKS`: Japan Exchange Group. Japanese equities.\n",
+                "description": "The market identifier. MIC, BIC, or acronym.\n\nAvailable market codes by region:\n\n**United States**\n- `BMO`: Bank of Montreal. US banking calendar (US operations).\n- `BNYM`: The Bank of New York Mellon. US banking calendar.\n- `BOATS`: Blue Ocean Alternative Trading System. US overnight trading.\n- `BOSS`: Bruce ATS. US overnight and weekend trading.\n- `BRUCE`: Bruce ATS. US overnight and weekend trading.\n- `IEX`: Investors Exchange. US equities.\n- `IEXG`: Investors Exchange. US equities.\n- `NASDAQ`: National Association of Securities Dealers Automated Quotations. US equities.\n- `NYSE`: New York Stock Exchange. US equities.\n- `OCEA`: BlueOcean ATS. US overnight trading.\n- `OPRA`: Options Price Reporting Authority. US options.\n- `OTC`: Over-The-Counter. US OTC equities.\n- `OTCM`: OTC Markets. US OTC equities.\n- `SIFMA`: Securities Industry and Financial Markets Association. US bonds.\n- `XNAS`: NASDAQ. US equities.\n- `XNYS`: New York Stock Exchange. US equities.\n\n**Europe**\n- `CEUX`: Cboe CEUX Europe. European equities (Cboe Netherlands).\n- `CHIX`: Cboe CHIX Europe. European equities (Cboe UK).\n- `ISE`: Euronext Dublin. Irish equities.\n- `LSE`: London Stock Exchange. UK equities.\n- `MTA`: Euronext Milan. Italian equities.\n- `MTAA`: Euronext Milan. Italian equities (segment MIC of `XMIL`).\n- `XAMS`: Euronext Amsterdam. Dutch equities.\n- `XBRU`: Euronext Brussels. Belgian equities.\n- `XCSE`: Nasdaq Copenhagen. Danish equities.\n- `XDUB`: Euronext Dublin. Irish equities.\n- `XETR`: Frankfurt Stock Exchange. German equities.\n- `XETRA`: Frankfurt Stock Exchange. German equities.\n- `XHEL`: Nasdaq Helsinki. Finnish equities.\n- `XLIS`: Euronext Lisbon. Portuguese equities.\n- `XLON`: London Stock Exchange. UK equities.\n- `XMIL`: Borsa Italiana. Italian equities (operating MIC, same calendar as `MTAA`).\n- `XOSL`: Oslo B\u00f8rs. Norwegian equities.\n- `XPAR`: Euronext Paris. French equities.\n- `XSTO`: Nasdaq Stockholm. Swedish equities.\n\n**Asia & Middle East**\n- `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.\n- `JPX`: Japan Exchange Group. Japanese equities.\n- `KRX`: Korea Exchange. South Korean equities.\n- `TADAWUL`: Saudi Stock Exchange. Saudi equities.\n- `XADS`: Abu Dhabi Securities Exchange. UAE equities.\n- `XDFM`: Dubai Financial Market. UAE equities.\n- `XHKG`: Hong Kong Stock Exchange. Hong Kong equities.\n- `XKRX`: Korea Exchange. South Korean equities.\n- `XSAU`: Saudi Stock Exchange. Saudi equities.\n- `XTKS`: Japan Exchange Group. Japanese equities.\n\n**Global**\n- `FX`: Foreign exchange. 24/5 interbank FX (Sun 17:00 - Fri 17:00 New York).\n",
                 "in": "path",
                 "name": "market",
                 "required": true,
@@ -575,7 +575,7 @@
                 }
             },
             "markets": {
-                "description": "Comma-separated list of markets. Available market codes by region:\n\n**United States**\n- `BMO`: Bank of Montreal. US banking calendar (US operations).\n- `BNYM`: The Bank of New York Mellon. US banking calendar.\n- `BOATS`: Blue Ocean Alternative Trading System. US overnight trading.\n- `IEX`: Investors Exchange. US equities.\n- `IEXG`: Investors Exchange. US equities.\n- `NASDAQ`: National Association of Securities Dealers Automated Quotations. US equities.\n- `NYSE`: New York Stock Exchange. US equities.\n- `OCEA`: BlueOcean ATS. US overnight trading.\n- `OPRA`: Options Price Reporting Authority. US options.\n- `OTC`: Over-The-Counter. US OTC equities.\n- `OTCM`: OTC Markets. US OTC equities.\n- `SIFMA`: Securities Industry and Financial Markets Association. US bonds.\n- `XNAS`: NASDAQ. US equities.\n- `XNYS`: New York Stock Exchange. US equities.\n\n**Europe**\n- `CEUX`: Cboe CEUX Europe. European equities (Cboe Netherlands).\n- `CHIX`: Cboe CHIX Europe. European equities (Cboe UK).\n- `ISE`: Euronext Dublin. Irish equities.\n- `LSE`: London Stock Exchange. UK equities.\n- `MTA`: Euronext Milan. Italian equities.\n- `MTAA`: Euronext Milan. Italian equities.\n- `XAMS`: Euronext Amsterdam. Dutch equities.\n- `XBRU`: Euronext Brussels. Belgian equities.\n- `XDUB`: Euronext Dublin. Irish equities.\n- `XETR`: Frankfurt Stock Exchange. German equities.\n- `XETRA`: Frankfurt Stock Exchange. German equities.\n- `XLIS`: Euronext Lisbon. Portuguese equities.\n- `XLON`: London Stock Exchange. UK equities.\n- `XPAR`: Euronext Paris. French equities.\n\n**Asia & Middle East**\n- `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.\n- `JPX`: Japan Exchange Group. Japanese equities.\n- `TADAWUL`: Saudi Stock Exchange. Saudi equities.\n- `XHKG`: Hong Kong Stock Exchange. Hong Kong equities.\n- `XSAU`: Saudi Stock Exchange. Saudi equities.\n- `XTKS`: Japan Exchange Group. Japanese equities.\n",
+                "description": "Comma-separated list of markets. Available market codes by region:\n\n**United States**\n- `BMO`: Bank of Montreal. US banking calendar (US operations).\n- `BNYM`: The Bank of New York Mellon. US banking calendar.\n- `BOATS`: Blue Ocean Alternative Trading System. US overnight trading.\n- `BOSS`: Bruce ATS. US overnight and weekend trading.\n- `BRUCE`: Bruce ATS. US overnight and weekend trading.\n- `IEX`: Investors Exchange. US equities.\n- `IEXG`: Investors Exchange. US equities.\n- `NASDAQ`: National Association of Securities Dealers Automated Quotations. US equities.\n- `NYSE`: New York Stock Exchange. US equities.\n- `OCEA`: BlueOcean ATS. US overnight trading.\n- `OPRA`: Options Price Reporting Authority. US options.\n- `OTC`: Over-The-Counter. US OTC equities.\n- `OTCM`: OTC Markets. US OTC equities.\n- `SIFMA`: Securities Industry and Financial Markets Association. US bonds.\n- `XNAS`: NASDAQ. US equities.\n- `XNYS`: New York Stock Exchange. US equities.\n\n**Europe**\n- `CEUX`: Cboe CEUX Europe. European equities (Cboe Netherlands).\n- `CHIX`: Cboe CHIX Europe. European equities (Cboe UK).\n- `ISE`: Euronext Dublin. Irish equities.\n- `LSE`: London Stock Exchange. UK equities.\n- `MTA`: Euronext Milan. Italian equities.\n- `MTAA`: Euronext Milan. Italian equities (segment MIC of `XMIL`).\n- `XAMS`: Euronext Amsterdam. Dutch equities.\n- `XBRU`: Euronext Brussels. Belgian equities.\n- `XCSE`: Nasdaq Copenhagen. Danish equities.\n- `XDUB`: Euronext Dublin. Irish equities.\n- `XETR`: Frankfurt Stock Exchange. German equities.\n- `XETRA`: Frankfurt Stock Exchange. German equities.\n- `XHEL`: Nasdaq Helsinki. Finnish equities.\n- `XLIS`: Euronext Lisbon. Portuguese equities.\n- `XLON`: London Stock Exchange. UK equities.\n- `XMIL`: Borsa Italiana. Italian equities (operating MIC, same calendar as `MTAA`).\n- `XOSL`: Oslo B\u00f8rs. Norwegian equities.\n- `XPAR`: Euronext Paris. French equities.\n- `XSTO`: Nasdaq Stockholm. Swedish equities.\n\n**Asia & Middle East**\n- `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.\n- `JPX`: Japan Exchange Group. Japanese equities.\n- `KRX`: Korea Exchange. South Korean equities.\n- `TADAWUL`: Saudi Stock Exchange. Saudi equities.\n- `XADS`: Abu Dhabi Securities Exchange. UAE equities.\n- `XDFM`: Dubai Financial Market. UAE equities.\n- `XHKG`: Hong Kong Stock Exchange. Hong Kong equities.\n- `XKRX`: Korea Exchange. South Korean equities.\n- `XSAU`: Saudi Stock Exchange. Saudi equities.\n- `XTKS`: Japan Exchange Group. Japanese equities.\n\n**Global**\n- `FX`: Foreign exchange. 24/5 interbank FX (Sun 17:00 - Fri 17:00 New York).\n",
                 "example": "NYSE,LSE",
                 "in": "query",
                 "name": "markets",
@@ -6994,6 +6994,18 @@
                         "format": "date-time",
                         "type": "string"
                     },
+                    "overnight_end": {
+                        "description": "The end time of the overnight session.",
+                        "example": "2025-01-02T04:00:00-05:00",
+                        "format": "date-time",
+                        "type": "string"
+                    },
+                    "overnight_start": {
+                        "description": "The start time of the overnight session, on the previous calendar day.",
+                        "example": "2025-01-01T21:00:00-05:00",
+                        "format": "date-time",
+                        "type": "string"
+                    },
                     "post_end": {
                         "description": "The end time of the after-hours session.",
                         "example": "2025-01-02T20:00:00-05:00",
@@ -7181,17 +7193,22 @@
                 "type": "array"
             },
             "market": {
-                "description": "The market identifier (MIC, BIC, or acronym).",
+                "description": "The market identifier. MIC, BIC or acronym.",
                 "enum": [
                     "BMO",
                     "BNYM",
                     "BOATS",
+                    "BOSS",
+                    "BRUCE",
                     "CEUX",
                     "CHIX",
+                    "FX",
                     "HKEX",
                     "IEX",
                     "IEXG",
                     "ISE",
+                    "JPX",
+                    "KRX",
                     "LSE",
                     "MTA",
                     "MTAA",
@@ -7203,18 +7220,27 @@
                     "OTCM",
                     "SIFMA",
                     "TADAWUL",
+                    "XADS",
                     "XAMS",
                     "XBRU",
+                    "XCSE",
                     "XDUB",
+                    "XDFM",
                     "XETR",
                     "XETRA",
+                    "XHEL",
                     "XHKG",
+                    "XKRX",
                     "XLIS",
                     "XLON",
+                    "XMIL",
                     "XNAS",
                     "XNYS",
+                    "XOSL",
                     "XPAR",
-                    "XSAU"
+                    "XSAU",
+                    "XSTO",
+                    "XTKS"
                 ],
                 "type": "string"
             },
@@ -7244,6 +7270,7 @@
             "phase": {
                 "enum": [
                     "closed",
+                    "overnight",
                     "pre",
                     "core",
                     "lunch",
@@ -8236,7 +8263,7 @@
                 "operationId": "getAccountPortfolioHistory",
                 "parameters": [
                     {
-                        "description": "The total duration of history being requested defined as `number` + `unit`.\nValid units are: `D`, `W`, `M`, and `A` (annum).\n\nThe following restrictions apply:\n- MUST NOT be included if both `start` and `end` are provided.\n- Default value is `1M` when `start` or `end` is omitted.\n",
+                        "description": "The total duration of history being requested defined as `number` + `unit`.\nValid units are: `D`, `W`, `M`, `Y` and `A` (annum).\n\nThe following restrictions apply:\n- MUST NOT be included if both `start` and `end` are provided.\n- Default value is `1M` when `start` or `end` is omitted.\n- \"all\" always returns `1D` intervals and ignores `timeframe`, `start`, `end`, and `cashflow_types`.\n- \"intraday\" returns `5Min` intervals from the most recent market or session open until now (the last 24 hours when `intraday_reporting=continuous`), and ignores `timeframe` and `cashflow_types`.\n",
                         "in": "query",
                         "name": "period",
                         "schema": {
@@ -8244,8 +8271,11 @@
                                 "7D",
                                 "4W",
                                 "1M",
-                                "1A"
+                                "1A",
+                                "all",
+                                "intraday"
                             ],
+                            "pattern": "^((INTRADAY|intraday)|(ALL|all|All)|[1-9][0-9]*[DdWwMmAaYy])$",
                             "type": "string"
                         }
                     },
@@ -8351,11 +8381,17 @@
                         }
                     },
                     {
-                        "description": "**deprecated**: Users are strongly advised to **rely on the `intraday_reporting` query parameter** for better control\nof the reporting range.\n\nIf true, include extended hours in the result. This is effective only for timeframe less than 1D.\n",
+                        "deprecated": true,
+                        "description": "**Deprecation notice:**\nSuperseded by `intraday_reporting`.\n\nReplace:\n- `extended_hours=true` with `intraday_reporting=extended_hours`\n- `extended_hours=false` with `intraday_reporting=market_hours`\n\n\nSince: 2026-01-15\nSunset: 2027-05-31\n\n---\n\nCompute equity for extended market hours (e.g. 04:00-09:30 and 16:00-20:00 ET).\nAccepts `true` or `false`. Has no effect when the effective timeframe is `1D`.",
                         "in": "query",
                         "name": "extended_hours",
                         "schema": {
                             "type": "string"
+                        },
+                        "x-deprecation": {
+                            "reason": "Superseded by `intraday_reporting`.\n\nReplace:\n- `extended_hours=true` with `intraday_reporting=extended_hours`\n- `extended_hours=false` with `intraday_reporting=market_hours`\n",
+                            "since": "2026-01-15",
+                            "sunset": "2027-05-31"
                         }
                     },
                     {
@@ -8376,6 +8412,36 @@
                         "name": "cashflow_types",
                         "schema": {
                             "type": "string"
+                        }
+                    },
+                    {
+                        "deprecated": true,
+                        "description": "**Deprecation notice:**\nUse `start` with an explicit UTC offset. To match `date_start=2026-03-16`, send New York midnight: `start=2026-03-16T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `start` is parsed as midnight UTC instead.\n\n\nSince: 2026-01-15\nSunset: 2027-05-31\n\n---\n\nLegacy date-only start parameter, parsed as midnight in `America/New_York`.",
+                        "in": "query",
+                        "name": "date_start",
+                        "schema": {
+                            "format": "date",
+                            "type": "string"
+                        },
+                        "x-deprecation": {
+                            "reason": "Use `start` with an explicit UTC offset. To match `date_start=2026-03-16`, send New York midnight: `start=2026-03-16T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `start` is parsed as midnight UTC instead.\n",
+                            "since": "2026-01-15",
+                            "sunset": "2027-05-31"
+                        }
+                    },
+                    {
+                        "deprecated": true,
+                        "description": "**Deprecation notice:**\nUse `end` with an explicit UTC offset. To match `date_end=2026-03-17`, send New York midnight: `end=2026-03-17T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `end` is parsed as midnight UTC instead.\n\n\nSince: 2026-01-15\nSunset: 2027-05-31\n\n---\n\nLegacy date-only end parameter, parsed as midnight in `America/New_York`.",
+                        "in": "query",
+                        "name": "date_end",
+                        "schema": {
+                            "format": "date",
+                            "type": "string"
+                        },
+                        "x-deprecation": {
+                            "reason": "Use `end` with an explicit UTC offset. To match `date_end=2026-03-17`, send New York midnight: `end=2026-03-17T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `end` is parsed as midnight UTC instead.\n",
+                            "since": "2026-01-15",
+                            "sunset": "2027-05-31"
                         }
                     }
                 ],
@@ -11814,6 +11880,7 @@
             "name": "Account Activities"
         },
         {
+            "description": "Market calendars and clocks. Trading days, session times, and the current market phase for each supported market.",
             "name": "Calendar"
         },
         {

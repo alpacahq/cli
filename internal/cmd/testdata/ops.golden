@@ -465,6 +465,8 @@ GetAccountConfig: "Get account configurations"
 
 GetAccountPortfolioHistory: "Get account portfolio history"
   cashflow-types (query, string) -> cashflow_types
+  date-end (query, string) -> date_end
+  date-start (query, string) -> date_start
   end (query, string) -> end
   extended-hours (query, string) -> extended_hours
   intraday-reporting (query, string, default=market_hours) -> intraday_reporting
