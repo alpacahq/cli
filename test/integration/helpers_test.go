@@ -187,6 +187,31 @@ func alpacaJSONOrStructuredError(t *testing.T, args ...string) (map[string]any, 
 	return data, false
 }
 
+// alpacaJSONOrUnavailable runs the CLI and returns the parsed JSON on success.
+// It tolerates only a 403/404 structured error (feed or subscription not
+// available to the test account), returning ok=false in that case. Any other
+// failure (bad request, auth failure, server error) fails the test.
+func alpacaJSONOrUnavailable(t *testing.T, args ...string) (map[string]any, bool) {
+	t.Helper()
+	stdout, stderr, exitCode := alpacaWithStderr(t, args...)
+	if exitCode == 0 {
+		return parseJSONMap(t, stdout), true
+	}
+	if len(stdout) != 0 {
+		t.Fatalf("alpaca %s wrote stdout on error: %s", strings.Join(args, " "), string(stdout))
+	}
+	errObj := cliErrorObject(t, stderr)
+	requireFields(t, errObj, "error", "status")
+	status, _ := errObj["status"].(float64)
+	switch int(status) {
+	case 403, 404:
+		return errObj, false
+	default:
+		t.Fatalf("alpaca %s failed with status %v: %s", strings.Join(args, " "), status, stderr)
+	}
+	return nil, false
+}
+
 // alpacaFail runs the CLI and expects non-zero exit. Fatals if it succeeds.
 func alpacaFail(t *testing.T, args ...string) (stdout, stderr []byte, exitCode int) {
 	t.Helper()

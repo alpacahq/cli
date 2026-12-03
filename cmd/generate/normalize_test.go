@@ -169,6 +169,13 @@ func TestFlagDescriptionKeepsFormatGuidance(t *testing.T) {
 		t.Errorf("truncated help\n got: %q\nwant: %q", got, want)
 	}
 
+	watchlist := "List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.\n"
+	got = flagDescription(watchlist, nil)
+	want = "list of asset symbols to include in the watchlist. The existing assets will be replaced with the new list"
+	if got != want {
+		t.Errorf("replacement warning dropped\n got: %q\nwant: %q", got, want)
+	}
+
 	locate := "Filter locates with locate trading date on or after this date. Format: YYYY-MM-DD. The locate trading date uses America/New_York and rolls at 8pm ET."
 	got = flagDescription(locate, nil)
 	want = "filter locates with locate trading date on or after this date. Format: YYYY-MM-DD"

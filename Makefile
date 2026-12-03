@@ -30,7 +30,7 @@ lint: $(GOLANGCI_LINT)
 
 $(GOLANGCI_LINT):
 	@mkdir -p $(TOOLS_DIR)
-	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b $(TOOLS_DIR) v$(GOLANGCI_LINT_VERSION)
+	GOBIN=$(TOOLS_DIR) go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v$(GOLANGCI_LINT_VERSION)
 	mv $(TOOLS_DIR)/golangci-lint $(GOLANGCI_LINT)
 
 clean:

@@ -1301,7 +1301,7 @@ var UpdateWatchlistByIDOp = Op{
 	Example: `  alpaca watchlist update --watchlist-id <id> --name "Updated" --symbols AAPL,MSFT`,
 	Flags: []FlagDef{
 		{Name: "name", OASName: "name", Type: "string", Description: "new watchlist name", Source: "body"},
-		{Name: "symbols", OASName: "symbols", Type: "string", Description: "list of asset symbols to include in the watchlist", Source: "body"},
+		{Name: "symbols", OASName: "symbols", Type: "string", Description: "list of asset symbols to include in the watchlist. The existing assets will be replaced with the new list", Source: "body"},
 		{Name: "watchlist-id", OASName: "watchlist_id", Type: "string", Description: "watchlist id", Required: true, Source: "path"},
 	},
 }
@@ -1312,7 +1312,7 @@ var UpdateWatchlistByNameOp = Op{
 	Example: `  alpaca watchlist update-by-name --name "Tech Stocks" --new-name "Technology" --symbols AAPL,MSFT`,
 	Flags: []FlagDef{
 		{Name: "name", OASName: "name", Type: "string", Description: "name of the watchlist", Required: true, Source: "query"},
-		{Name: "symbols", OASName: "symbols", Type: "string", Description: "list of asset symbols to include in the watchlist", Source: "body"},
+		{Name: "symbols", OASName: "symbols", Type: "string", Description: "list of asset symbols to include in the watchlist. The existing assets will be replaced with the new list", Source: "body"},
 	},
 }
 
