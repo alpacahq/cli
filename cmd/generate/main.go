@@ -1239,9 +1239,13 @@ func formatClauses(raw string) []string {
 	return clauses
 }
 
+// isFormatClause reports whether a clause must survive help shortening: value
+// format guidance, or a warning that the value replaces existing data (a
+// destructive behavior users cannot infer from the summary).
 func isFormatClause(clause string) bool {
 	lower := strings.ToLower(clause)
-	return strings.Contains(lower, "valid units") ||
+	return strings.Contains(lower, "will be replaced") ||
+		strings.Contains(lower, "valid units") ||
 		strings.Contains(lower, "unit can be") ||
 		strings.Contains(lower, "both formats") ||
 		strings.Contains(lower, "yyyy-mm-dd") ||
@@ -1256,7 +1260,7 @@ func clauseCovered(shown, clause string) bool {
 	if strings.Contains(shown, clause) {
 		return true
 	}
-	for _, token := range []string{"valid units", "unit can be", "both formats", "yyyy-mm-dd", "rfc3339", "rfc-3339", "format:"} {
+	for _, token := range []string{"will be replaced", "valid units", "unit can be", "both formats", "yyyy-mm-dd", "rfc3339", "rfc-3339", "format:"} {
 		if strings.Contains(clause, token) && strings.Contains(shown, token) {
 			return true
 		}

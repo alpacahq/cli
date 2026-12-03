@@ -296,7 +296,7 @@ func TestPortfolioHistoryFlagHelpKeepsFormats(t *testing.T) {
 			end = f.Description
 		}
 	}
-	for _, want := range []string{"Valid units are: D, W, M, and A (annum)", "e.g. 7D, 4W, 1M, 1A"} {
+	for _, want := range []string{"Valid units are: D, W, M, Y and A (annum)", "e.g. 7D, 4W, 1M, 1A"} {
 		if !strings.Contains(period, want) {
 			t.Errorf("period help %q missing %q", period, want)
 		}

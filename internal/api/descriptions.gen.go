@@ -10,7 +10,7 @@ var CalendarOp = Op{
 	Example: `  alpaca calendar market --market XNYS --start 2025-01-01`,
 	Flags: []FlagDef{
 		{Name: "end", OASName: "end", Type: "string", Description: "last date to retrieve data for (inclusive). Default: one week from the start date", Source: "query"},
-		{Name: "market", OASName: "market", Type: "string", Description: "market identifier", Completions: []string{"BMO", "BNYM", "BOATS", "CEUX", "CHIX", "HKEX", "IEX", "IEXG", "ISE", "LSE", "MTA", "MTAA", "NASDAQ", "NYSE", "OCEA", "OPRA", "OTC", "OTCM", "SIFMA", "TADAWUL", "XAMS", "XBRU", "XDUB", "XETR", "XETRA", "XHKG", "XLIS", "XLON", "XNAS", "XNYS", "XPAR", "XSAU"}, Required: true, Source: "path"},
+		{Name: "market", OASName: "market", Type: "string", Description: "market identifier", Completions: []string{"BMO", "BNYM", "BOATS", "BOSS", "BRUCE", "CEUX", "CHIX", "FX", "HKEX", "IEX", "IEXG", "ISE", "JPX", "KRX", "LSE", "MTA", "MTAA", "NASDAQ", "NYSE", "OCEA", "OPRA", "OTC", "OTCM", "SIFMA", "TADAWUL", "XADS", "XAMS", "XBRU", "XCSE", "XDFM", "XDUB", "XETR", "XETRA", "XHEL", "XHKG", "XKRX", "XLIS", "XLON", "XMIL", "XNAS", "XNYS", "XOSL", "XPAR", "XSAU", "XSTO", "XTKS"}, Required: true, Source: "path"},
 		{Name: "start", OASName: "start", Type: "string", Description: "first date to retrieve data for (inclusive). Default: today", Source: "query"},
 		{Name: "timezone", OASName: "timezone", Type: "string", Description: "timezone of the times. Default: the timezone of the market", Completions: []string{"UTC"}, Source: "query"},
 	},
@@ -158,15 +158,6 @@ var FixedIncomeLatestQuotesOp = Op{
 	Flags: []FlagDef{
 		{Name: "isins", OASName: "isins", Type: "string", Description: "A comma-separated list of ISINs with a limit of 100", Required: true, Source: "query"},
 		{Name: "trade-size", OASName: "trade_size", Type: "int", Description: "filters to best bid/ask where the minimum trade size is less than or equal to the given numeric value", Source: "query"},
-	},
-}
-
-var LatestRatesOp = Op{
-	Name: "LatestRates", Summary: "Get latest rates for currency pairs",
-	Long:    "Get the latest forex rates for the given currency pairs",
-	Example: `  alpaca data forex latest --currency-pairs EUR/USD,GBP/USD`,
-	Flags: []FlagDef{
-		{Name: "currency-pairs", OASName: "currency_pairs", Type: "string", Description: "currency pairs", Required: true, Source: "query"},
 	},
 }
 
@@ -321,27 +312,12 @@ var OptionTradesOp = Op{
 	},
 }
 
-var RatesOp = Op{
-	Name: "Rates", Summary: "Get historical rates for currency pairs",
-	Long: "Get historical forex rates for the given currency pairs in the given time interval and at the given timeframe (snapshot frequency)",
-	Example: `  alpaca data forex rates --currency-pairs EUR/USD,GBP/USD --start 2025-01-01
-  alpaca data forex rates --currency-pairs USD/JPY --timeframe 1Hour`,
-	Flags: []FlagDef{
-		{Name: "currency-pairs", OASName: "currency_pairs", Type: "string", Description: "currency pairs", Required: true, Source: "query"},
-		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
-		{Name: "limit", OASName: "limit", Type: "int", Default: "1000", Description: "maximum number of data points to return in the response page.", Source: "query"},
-		{Name: "page-token", OASName: "page_token", Type: "string", Description: "pagination token from which to continue", Source: "query"},
-		{Name: "sort", OASName: "sort", Type: "string", Description: "sort data in ascending or descending order", Source: "query"},
-		{Name: "start", OASName: "start", Type: "string", Description: "inclusive start of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
-		{Name: "timeframe", OASName: "timeframe", Type: "string", Default: "1Min", Description: "sampling interval of the currency rates", Source: "query"},
-	},
-}
-
 var StockAuctionSingleOp = Op{
 	Name: "StockAuctionSingle", Summary: "Get historical auctions (single)",
 	Long:    "The historical auctions endpoint provides auction prices for the given stock symbol between the specified dates",
 	Example: `  alpaca data auction --symbol AAPL --start 2025-01-01`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "asof", OASName: "asof", Type: "string", Description: "as-of date of the queried stock symbol(s). Format: YYYY-MM-DD", Source: "query"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
@@ -360,6 +336,7 @@ var StockAuctionsOp = Op{
 	Example: `  alpaca data auctions --symbols AAPL --start 2025-01-01
   alpaca data auctions --symbols AAPL,MSFT --limit 10`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "asof", OASName: "asof", Type: "string", Description: "as-of date of the queried stock symbol(s). Format: YYYY-MM-DD", Source: "query"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
@@ -378,7 +355,8 @@ var StockBarSingleOp = Op{
 	Example: `  alpaca data bars --symbol AAPL --start 2025-01-01 --timeframe 1Day
   alpaca data bars --symbol AAPL --start 2025-01-01 --end 2025-06-01 --limit 100`,
 	Flags: []FlagDef{
-		{Name: "adjustment", OASName: "adjustment", Type: "string", Default: "raw", Description: "specifies the adjustments for the bars.\n\n - raw: no adjustments\n - split: adjust price and volume for forward and rev...", Source: "query"},
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
+		{Name: "adjustment", OASName: "adjustment", Type: "string", Default: "raw", Description: "specifies the adjustments for the bars", Source: "query"},
 		{Name: "asof", OASName: "asof", Type: "string", Description: "as-of date of the queried stock symbol(s). Format: YYYY-MM-DD", Source: "query"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
@@ -397,7 +375,8 @@ var StockBarsOp = Op{
 	Long:    "The historical stock bars API provides aggregates for a list of stock symbols between the specified dates",
 	Example: `  alpaca data multi-bars --symbols AAPL,MSFT --start 2025-01-01 --timeframe 1Day`,
 	Flags: []FlagDef{
-		{Name: "adjustment", OASName: "adjustment", Type: "string", Default: "raw", Description: "specifies the adjustments for the bars.\n\n - raw: no adjustments\n - split: adjust price and volume for forward and rev...", Source: "query"},
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
+		{Name: "adjustment", OASName: "adjustment", Type: "string", Default: "raw", Description: "specifies the adjustments for the bars", Source: "query"},
 		{Name: "asof", OASName: "asof", Type: "string", Description: "as-of date of the queried stock symbol(s). Format: YYYY-MM-DD", Source: "query"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
@@ -416,6 +395,7 @@ var StockLatestBarSingleOp = Op{
 	Long:    "The latest bar endpoint returns the latest minute bar for the given ticker symbol",
 	Example: `  alpaca data latest-bar --symbol AAPL`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data.", Completions: []string{"boats", "delayed_sip", "iex", "otc", "overnight", "sip"}, Source: "query"},
 		{Name: "symbol", OASName: "symbol", Type: "string", Description: "symbol to query", Required: true, Source: "path"},
@@ -427,6 +407,7 @@ var StockLatestBarsOp = Op{
 	Long:    "The latest bars endpoint provides the latest minute bar for the given ticker symbols",
 	Example: `  alpaca data latest-bars --symbols AAPL,MSFT`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data.", Completions: []string{"boats", "delayed_sip", "iex", "otc", "overnight", "sip"}, Source: "query"},
 		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of stock symbols", Required: true, Source: "query"},
@@ -438,6 +419,7 @@ var StockLatestQuoteSingleOp = Op{
 	Long:    "The latest quote endpoint provides the latest best bid and ask prices for a given ticker symbol",
 	Example: `  alpaca data latest-quote --symbol AAPL`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data.", Completions: []string{"boats", "delayed_sip", "iex", "otc", "overnight", "sip"}, Source: "query"},
 		{Name: "symbol", OASName: "symbol", Type: "string", Description: "symbol to query", Required: true, Source: "path"},
@@ -449,6 +431,7 @@ var StockLatestQuotesOp = Op{
 	Long:    "The latest quotes endpoint provides the latest best bid and ask prices for the given ticker symbols",
 	Example: `  alpaca data latest-quotes --symbols AAPL,MSFT`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data.", Completions: []string{"boats", "delayed_sip", "iex", "otc", "overnight", "sip"}, Source: "query"},
 		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of stock symbols", Required: true, Source: "query"},
@@ -461,6 +444,7 @@ var StockLatestTradeSingleOp = Op{
 	Example: `  alpaca data latest-trade --symbol AAPL
   alpaca data latest-trade --symbol AAPL --feed sip`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data.", Completions: []string{"boats", "delayed_sip", "iex", "otc", "overnight", "sip"}, Source: "query"},
 		{Name: "symbol", OASName: "symbol", Type: "string", Description: "symbol to query", Required: true, Source: "path"},
@@ -472,6 +456,7 @@ var StockLatestTradesOp = Op{
 	Long:    "The latest trades endpoint provides the latest trades for the given ticker symbols",
 	Example: `  alpaca data latest-trades --symbols AAPL,MSFT`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data.", Completions: []string{"boats", "delayed_sip", "iex", "otc", "overnight", "sip"}, Source: "query"},
 		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of stock symbols", Required: true, Source: "query"},
@@ -483,6 +468,7 @@ var StockMetaConditionsOp = Op{
 	Long:    "Returns the mapping between the condition codes and names",
 	Example: `  alpaca data meta conditions --ticktype trade`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "tape", OASName: "tape", Type: "string", Description: "one character name of the tape", Completions: []string{"A", "B", "C"}, Required: true, Source: "query"},
 		{Name: "ticktype", OASName: "ticktype", Type: "string", Description: "type of ticks", Completions: []string{"quote", "trade"}, Required: true, Source: "path"},
 	},
@@ -492,6 +478,9 @@ var StockMetaExchangesOp = Op{
 	Name: "StockMetaExchanges", Summary: "Get exchange codes",
 	Long:    "Returns the mapping between the stock exchange codes and the corresponding exchange names",
 	Example: `  alpaca data meta exchanges`,
+	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
+	},
 }
 
 var StockQuoteSingleOp = Op{
@@ -500,6 +489,7 @@ var StockQuoteSingleOp = Op{
 	Example: `  alpaca data quotes --symbol AAPL --start 2025-01-01
   alpaca data quotes --symbol AAPL --start 2025-01-01 --end 2025-01-31 --limit 50`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "asof", OASName: "asof", Type: "string", Description: "as-of date of the queried stock symbol(s). Format: YYYY-MM-DD", Source: "query"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
@@ -517,6 +507,7 @@ var StockQuotesOp = Op{
 	Long:    "The historical stock quotes API provides quote data for a list of stock symbols between the specified dates",
 	Example: `  alpaca data multi-quotes --symbols AAPL,MSFT --start 2025-01-01`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "asof", OASName: "asof", Type: "string", Description: "as-of date of the queried stock symbol(s). Format: YYYY-MM-DD", Source: "query"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
@@ -535,6 +526,7 @@ var StockSnapshotSingleOp = Op{
 	Example: `  alpaca data snapshot --symbol AAPL
   alpaca data snapshot --symbol AAPL --feed sip`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data.", Completions: []string{"boats", "delayed_sip", "iex", "otc", "overnight", "sip"}, Source: "query"},
 		{Name: "symbol", OASName: "symbol", Type: "string", Description: "symbol to query", Required: true, Source: "path"},
@@ -546,6 +538,7 @@ var StockSnapshotsOp = Op{
 	Long:    "The snapshot endpoint for multiple tickers provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar data for each given ticker symbol",
 	Example: `  alpaca data multi-snapshots --symbols AAPL,MSFT`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data.", Completions: []string{"boats", "delayed_sip", "iex", "otc", "overnight", "sip"}, Source: "query"},
 		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of stock symbols", Required: true, Source: "query"},
@@ -558,6 +551,7 @@ var StockTradeSingleOp = Op{
 	Example: `  alpaca data trades --symbol AAPL --start 2025-01-01
   alpaca data trades --symbol AAPL --start 2025-01-01 --limit 100`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "asof", OASName: "asof", Type: "string", Description: "as-of date of the queried stock symbol(s). Format: YYYY-MM-DD", Source: "query"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
@@ -575,6 +569,7 @@ var StockTradesOp = Op{
 	Long:    "The historical stock trades API provides trade data for a list of stock symbols between the specified dates",
 	Example: `  alpaca data multi-trades --symbols AAPL,MSFT --start 2025-01-01`,
 	Flags: []FlagDef{
+		{Name: "end-user-id", OASName: "End-User-Id", Type: "string", Description: "for Broker API partners that make requests on behalf of their end users", Source: "header"},
 		{Name: "asof", OASName: "asof", Type: "string", Description: "as-of date of the queried stock symbol(s). Format: YYYY-MM-DD", Source: "query"},
 		{Name: "currency", OASName: "currency", Type: "string", Description: "currency of all prices in ISO 4217 format. Default: USD", Source: "query"},
 		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
@@ -584,6 +579,96 @@ var StockTradesOp = Op{
 		{Name: "sort", OASName: "sort", Type: "string", Description: "sort data in ascending or descending order", Source: "query"},
 		{Name: "start", OASName: "start", Type: "string", Description: "inclusive start of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
 		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of stock symbols", Required: true, Source: "query"},
+	},
+}
+
+var StockV3BarsOp = Op{
+	Name: "StockV3Bars", Summary: "Get historical bars",
+	Long: "The historical bars API provides aggregates for a list of symbols between the specified times",
+	Example: `  alpaca data stock-v3 bars --feed xlon --symbols VOD:XLON --start 2025-01-01 --timeframe 1Day
+  alpaca data stock-v3 bars --feed xetr --symbols BMW:XETR,SAP:XETR --start 2025-01-01 --end 2025-06-01 --timeframe 1Day`,
+	Flags: []FlagDef{
+		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
+		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data", Completions: []string{"euroctp", "xetr", "xhkg", "xlon", "xsau"}, Required: true, Source: "path"},
+		{Name: "page-size", OASName: "page_size", Type: "int", Default: "1000", Description: "maximum number of data points to return in the response page.", Source: "query"},
+		{Name: "page-token", OASName: "page_token", Type: "string", Description: "pagination token from which to continue", Source: "query"},
+		{Name: "sort", OASName: "sort", Type: "string", Description: "sort the data points of each symbol by timestamp in ascending or descending order", Source: "query"},
+		{Name: "start", OASName: "start", Type: "string", Description: "inclusive start of the interval. Format: RFC-3339 or YYYY-MM-DD", Required: true, Source: "query"},
+		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of symbols with a limit of 1000.\nEach symbol must be in TICKER:MIC format, where MIC is the IS...", Required: true, Source: "query"},
+		{Name: "timeframe", OASName: "timeframe", Type: "string", Description: "timeframe represented by each bar in aggregation.\nYou can use any of the following values:\n - [1-59]Min or [1-59]T, e.g", Required: true, Source: "query"},
+	},
+}
+
+var StockV3LatestBarsOp = Op{
+	Name: "StockV3LatestBars", Summary: "Get latest bars",
+	Long:    "The latest bars endpoint provides the latest minute bar for the given symbols",
+	Example: `  alpaca data stock-v3 latest-bars --feed euroctp --symbols BMW:XETR`,
+	Flags: []FlagDef{
+		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data", Completions: []string{"euroctp", "xetr", "xhkg", "xlon", "xsau"}, Required: true, Source: "path"},
+		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of symbols with a limit of 1000.\nEach symbol must be in TICKER:MIC format, where MIC is the IS...", Required: true, Source: "query"},
+	},
+}
+
+var StockV3LatestQuotesOp = Op{
+	Name: "StockV3LatestQuotes", Summary: "Get latest quotes",
+	Long:    "The latest quotes endpoint provides the latest best bid and ask prices for the given symbols",
+	Example: `  alpaca data stock-v3 latest-quotes --feed xlon --symbols VOD:XLON`,
+	Flags: []FlagDef{
+		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data", Completions: []string{"euroctp", "xetr", "xhkg", "xlon", "xsau"}, Required: true, Source: "path"},
+		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of symbols with a limit of 1000.\nEach symbol must be in TICKER:MIC format, where MIC is the IS...", Required: true, Source: "query"},
+	},
+}
+
+var StockV3LatestTradesOp = Op{
+	Name: "StockV3LatestTrades", Summary: "Get latest trades",
+	Long:    "The latest trades endpoint provides the latest trade for the given symbols",
+	Example: `  alpaca data stock-v3 latest-trades --feed xetr --symbols BMW:XETR`,
+	Flags: []FlagDef{
+		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data", Completions: []string{"euroctp", "xetr", "xhkg", "xlon", "xsau"}, Required: true, Source: "path"},
+		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of symbols with a limit of 1000.\nEach symbol must be in TICKER:MIC format, where MIC is the IS...", Required: true, Source: "query"},
+	},
+}
+
+var StockV3QuotesOp = Op{
+	Name: "StockV3Quotes", Summary: "Get historical quotes",
+	Long: "The historical quotes API provides quote data for a list of symbols between the specified times",
+	Example: `  alpaca data stock-v3 quotes --feed euroctp --symbols ENI:XMIL --start 2025-01-01
+  alpaca data stock-v3 quotes --feed xlon --symbols VOD:XLON --start 2025-01-01 --end 2025-01-31 --page-size 50`,
+	Flags: []FlagDef{
+		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
+		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data", Completions: []string{"euroctp", "xetr", "xhkg", "xlon", "xsau"}, Required: true, Source: "path"},
+		{Name: "page-size", OASName: "page_size", Type: "int", Default: "1000", Description: "maximum number of data points to return in the response page.", Source: "query"},
+		{Name: "page-token", OASName: "page_token", Type: "string", Description: "pagination token from which to continue", Source: "query"},
+		{Name: "sort", OASName: "sort", Type: "string", Description: "sort the data points of each symbol by timestamp in ascending or descending order", Source: "query"},
+		{Name: "start", OASName: "start", Type: "string", Description: "inclusive start of the interval. Format: RFC-3339 or YYYY-MM-DD", Required: true, Source: "query"},
+		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of symbols with a limit of 1000.\nEach symbol must be in TICKER:MIC format, where MIC is the IS...", Required: true, Source: "query"},
+	},
+}
+
+var StockV3SnapshotsOp = Op{
+	Name: "StockV3Snapshots", Summary: "Get snapshots",
+	Long: "The snapshot endpoint provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar for each requested symbol",
+	Example: `  alpaca data stock-v3 snapshots --feed euroctp --symbols BMW:XETR
+  alpaca data stock-v3 snapshots --feed xlon --symbols VOD:XLON`,
+	Flags: []FlagDef{
+		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data", Completions: []string{"euroctp", "xetr", "xhkg", "xlon", "xsau"}, Required: true, Source: "path"},
+		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of symbols with a limit of 1000.\nEach symbol must be in TICKER:MIC format, where MIC is the IS...", Required: true, Source: "query"},
+	},
+}
+
+var StockV3TradesOp = Op{
+	Name: "StockV3Trades", Summary: "Get historical trades",
+	Long: "The historical trades API provides trade data for a list of symbols between the specified times",
+	Example: `  alpaca data stock-v3 trades --feed xetr --symbols BMW:XETR --start 2025-01-01
+  alpaca data stock-v3 trades --feed euroctp --symbols BMW:XETR --start 2025-01-01 --page-size 100`,
+	Flags: []FlagDef{
+		{Name: "end", OASName: "end", Type: "string", Description: "inclusive end of the interval. Format: RFC-3339 or YYYY-MM-DD", Source: "query"},
+		{Name: "feed", OASName: "feed", Type: "string", Description: "source feed of the data", Completions: []string{"euroctp", "xetr", "xhkg", "xlon", "xsau"}, Required: true, Source: "path"},
+		{Name: "page-size", OASName: "page_size", Type: "int", Default: "1000", Description: "maximum number of data points to return in the response page.", Source: "query"},
+		{Name: "page-token", OASName: "page_token", Type: "string", Description: "pagination token from which to continue", Source: "query"},
+		{Name: "sort", OASName: "sort", Type: "string", Description: "sort the data points of each symbol by timestamp in ascending or descending order", Source: "query"},
+		{Name: "start", OASName: "start", Type: "string", Description: "inclusive start of the interval. Format: RFC-3339 or YYYY-MM-DD", Required: true, Source: "query"},
+		{Name: "symbols", OASName: "symbols", Type: "string", Description: "A comma-separated list of symbols with a limit of 1000.\nEach symbol must be in TICKER:MIC format, where MIC is the IS...", Required: true, Source: "query"},
 	},
 }
 
@@ -651,7 +736,7 @@ var CreateWhitelistedAddressOp = Op{
 
 var DeleteAllOpenPositionsOp = Op{
 	Name: "DeleteAllOpenPositions", Summary: "Close all positions", ReturnsArray: true,
-	Long:    "Closes (liquidates) all of the account's open long and short positions. A response will be provided for each order that is attempted to be cancelled. If an order is no longer cancelable, the server will respond with status 500 and reject the request",
+	Long:    "Closes (liquidates) all of the account's open long and short positions. The 207 response contains one result per position: `body` is the closing Order when `status` is 200, otherwise the error describing why that position was not closed",
 	Example: `  alpaca position close-all`,
 	Flags: []FlagDef{
 		{Name: "cancel-orders", OASName: "cancel_orders", Type: "bool", Description: "if true is specified, cancel all open orders before liquidating all positions", Source: "query"},
@@ -755,7 +840,7 @@ var GetV2AssetsOp = Op{
 	Flags: []FlagDef{
 		{Name: "asset-class", OASName: "asset_class", Type: "string", Description: "defaults to us_equity", Source: "query"},
 		{Name: "attributes", OASName: "attributes", Type: "string", Description: "comma separated values to query for more than one attribute", Source: "query"},
-		{Name: "exchange", OASName: "exchange", Type: "string", Description: "optional AMEX, ARCA, BATS, NYSE, NASDAQ, NYSEARCA, OTC or CRYPTO", Source: "query"},
+		{Name: "exchange", OASName: "exchange", Type: "string", Description: "optional comma-separated exchanges to filter us_equity and us_index assets by: AMEX, ARCA, BATS, NYSE, NASDAQ, NYSEAR...", Source: "query"},
 		{Name: "status", OASName: "status", Type: "string", Description: "e.g. \"active\". By default, all statuses are included", Source: "query"},
 	},
 }
@@ -778,7 +863,7 @@ var GetV2CorporateActionsAnnouncementsOp = Op{
 	Flags: []FlagDef{
 		{Name: "ca-types", OASName: "ca_types", Type: "string", Description: "A comma-delimited list of corporate action types", Required: true, Source: "query"},
 		{Name: "cusip", OASName: "cusip", Type: "string", Description: "CUSIP of the company initiating the announcement", Source: "query"},
-		{Name: "date-type", OASName: "date_type", Type: "string", Description: "declaration_date, ex_date, record_date, or payable_date", Source: "query"},
+		{Name: "date-type", OASName: "date_type", Type: "string", Default: "payable_date", Description: "which announcement date since and until apply to", Completions: []string{"declaration_date", "ex_date", "payable_date", "record_date"}, Source: "query"},
 		{Name: "since", OASName: "since", Type: "string", Description: "start (inclusive) of the date range when searching corporate action announcements. This should follow the YYYY-MM-DD format", Required: true, Source: "query"},
 		{Name: "symbol", OASName: "symbol", Type: "string", Description: "symbol of the company initiating the announcement", Source: "query"},
 		{Name: "until", OASName: "until", Type: "string", Description: "end (inclusive) of the date range when searching corporate action announcements. This should follow the YYYY-MM-DD format", Required: true, Source: "query"},
@@ -825,7 +910,7 @@ var GetAccountActivitiesByActivityTypeOp = Op{
 	Example: `  alpaca account activity list-by-type --activity-type FILL --page-size 20
   alpaca account activity list-by-type --activity-type DIV --after 2025-01-01`,
 	Flags: []FlagDef{
-		{Name: "activity-type", OASName: "activity_type", Type: "string", Description: "activity type you want to view entries for. A list of valid activity types can be found at the bottom of this page", Required: true, Source: "path"},
+		{Name: "activity-type", OASName: "activity_type", Type: "string", Description: "activity type to filter by. Accepted values are ActivityTypeFilter. TRANS and MISC expand to the entry types named there", Completions: []string{"ACATC", "ACATS", "ALLOC", "CFEE", "CGD", "CIL", "CSD", "CSR", "CSW", "DIV", "DIVCGL", "DIVCGS", "DIVFEE", "DIVFT", "DIVNRA", "DIVROC", "DIVTW", "DIVTXEX", "DIVWH", "DVF", "ECEXP", "EXTRD", "FEE", "FILL", "FIMAT", "FOPT", "FXCNV", "FXTRD", "INT", "INTNRA", "INTTW", "INVPNL", "JNL", "JNLC", "JNLS", "MA", "MEM", "MISC", "NC", "OCT", "OPASN", "OPCA", "OPCSH", "OPEXC", "OPEXP", "OPTRD", "PTC", "PTR", "REO", "REORG", "SC", "SPIN", "SPLIT", "SUB", "SWP", "TRANS", "TRD", "VOF", "WH"}, Required: true, Source: "path"},
 		{Name: "after", OASName: "after", Type: "string", Description: "get activities created after this date. Both formats YYYY-MM-DD and YYYY-MM-DDTHH:MM:SSZ are supported", Source: "query"},
 		{Name: "date", OASName: "date", Type: "string", Description: "filter activities by their creation date (created_at), not the activity's settlement date. Both formats YYYY-MM-DD and YYYY-MM-DDTHH:MM:SSZ are supported", Source: "query"},
 		{Name: "direction", OASName: "direction", Type: "string", Default: "desc", Description: "chronological order of response based on the activity datetime", Completions: []string{"asc", "desc"}, Source: "query"},
@@ -849,13 +934,15 @@ var GetAccountPortfolioHistoryOp = Op{
   alpaca account portfolio --period 1M --timeframe 1D`,
 	Flags: []FlagDef{
 		{Name: "cashflow-types", OASName: "cashflow_types", Type: "string", Description: "cashflow activities to include in the report. One of 'ALL', 'NONE', or a comma-separated list of activity types", Source: "query"},
+		{Name: "date-end", OASName: "date_end", Type: "string", Description: "**Deprecation notice:**\nUse end with an explicit UTC offset", Source: "query"},
+		{Name: "date-start", OASName: "date_start", Type: "string", Description: "**Deprecation notice:**\nUse start with an explicit UTC offset", Source: "query"},
 		{Name: "end", OASName: "end", Type: "string", Description: "last timestamp of the timeseries. e.g. 2021-03-16T18:38:01Z, 2021-03-16T18:38:01-04:00, 2021-03-16, 1615919881", Source: "query"},
-		{Name: "extended-hours", OASName: "extended_hours", Type: "string", Description: "**deprecated**: Users are strongly advised to **rely on the intraday_reporting query parameter** for better control\no...", Source: "query"},
+		{Name: "extended-hours", OASName: "extended_hours", Type: "string", Description: "**Deprecation notice:**\nSuperseded by intraday_reporting.\n\nReplace:\n- extended_hours=true with intraday_reporting=ext...", Source: "query"},
 		{Name: "intraday-reporting", OASName: "intraday_reporting", Type: "string", Default: "market_hours", Description: "for intraday resolutions (<1D) this specifies which timestamps to return data points for:\n\nAllowed values are:\n- **ma...", Completions: []string{"continuous", "extended_hours", "market_hours"}, Source: "query"},
-		{Name: "period", OASName: "period", Type: "string", Description: "total duration of history being requested defined as number + unit. Valid units are: D, W, M, and A (annum). e.g. 7D, 4W, 1M, 1A", Source: "query"},
+		{Name: "period", OASName: "period", Type: "string", Description: "total duration of history being requested defined as number + unit. Valid units are: D, W, M, Y and A (annum). e.g. 7D, 4W, 1M, 1A", Source: "query"},
 		{Name: "pnl-reset", OASName: "pnl_reset", Type: "string", Default: "per_day", Description: "pnl_reset defines how we are calculating the baseline values for Profit And Loss (pnl) for queries with timeframe les...", Completions: []string{"no_reset", "per_day"}, Source: "query"},
 		{Name: "start", OASName: "start", Type: "string", Description: "first timestamp of the timeseries. e.g. 2021-03-16T18:38:01Z, 2021-03-16T18:38:01-04:00, 2021-03-16, 1615919881", Source: "query"},
-		{Name: "timeframe", OASName: "timeframe", Type: "string", Description: "resolution of time window", Source: "query"},
+		{Name: "timeframe", OASName: "timeframe", Type: "string", Description: "resolution of time window", Completions: []string{"15Min", "1D", "1H", "1Min", "5Min"}, Source: "query"},
 	},
 }
 
@@ -969,7 +1056,7 @@ var GetTokenizationRequestsOp = Op{
 	Flags: []FlagDef{
 		{Name: "after", OASName: "after", Type: "string", Description: "response will include only requests created after this timestamp (exclusive)", Source: "query"},
 		{Name: "before", OASName: "before", Type: "string", Description: "response will include only requests created before this timestamp (exclusive)", Source: "query"},
-		{Name: "issuer", OASName: "issuer", Type: "string", Description: "issuer of the tokenization requests to be queried", Completions: []string{"binance", "coinbase", "ondo", "st0x", "xstocks"}, Source: "query"},
+		{Name: "issuer", OASName: "issuer", Type: "string", Description: "issuer of the tokenization requests to be queried", Completions: []string{"binance", "bitget", "coinbase", "ondo", "robinhood", "st0x", "xstocks"}, Source: "query"},
 		{Name: "network", OASName: "network", Type: "string", Description: "network of the tokenization requests to be queried", Completions: []string{"arbitrum", "base", "binance", "cronos", "ethereum", "hypercore", "hyperevm", "mantle", "robinhood", "solana", "ton", "tron"}, Source: "query"},
 		{Name: "status", OASName: "status", Type: "string", Description: "tokenization request status to be queried", Completions: []string{"completed", "pending", "rejected"}, Source: "query"},
 		{Name: "type", OASName: "type", Type: "string", Description: "tokenization request type to be queried", Completions: []string{"mint", "redeem"}, Source: "query"},
@@ -1014,7 +1101,7 @@ var ListCryptoFundingWalletsOp = Op{
 	Flags: []FlagDef{
 		{Name: "asset", OASName: "asset", Type: "string", Description: "filter by crypto asset symbol, e.g. BTC, ETH, USDT. If specified and no wallet exists, one will be created", Source: "query"},
 		{Name: "chain", OASName: "chain", Type: "string", Description: "optional chain identifier", Completions: []string{"ARB", "BTC", "ETH", "SOL", "XRP"}, Source: "query"},
-		{Name: "network", OASName: "network", Type: "string", Description: "deprecated", Completions: []string{"ethereum", "solana"}, Source: "query"},
+		{Name: "network", OASName: "network", Type: "string", Description: "**Deprecation notice:**\nUse chain instead.\n\nSince: 2026-11-02\nSunset: 2027-02-02\n\n---\n\nDeprecated", Completions: []string{"ethereum", "solana"}, Source: "query"},
 	},
 }
 
@@ -1090,12 +1177,12 @@ var PatchAccountConfigOp = Op{
 	Flags: []FlagDef{
 		{Name: "disable-overnight-trading", OASName: "disable_overnight_trading", Type: "bool", Description: "if true, overnight trading is disabled", Source: "body"},
 		{Name: "fractional-trading", OASName: "fractional_trading", Type: "bool", Description: "if true, account is able to participate in fractional trading", Source: "body"},
-		{Name: "max-margin-multiplier", OASName: "max_margin_multiplier", Type: "string", Description: "can be \"1\", \"2\", or \"4\"", Source: "body"},
+		{Name: "max-margin-multiplier", OASName: "max_margin_multiplier", Type: "string", Description: "decimal string. Public requests accept \"1\", \"2\", or \"4\". Responses can also return other values set by Alpaca", Source: "body"},
 		{Name: "max-options-trading-level", OASName: "max_options_trading_level", Type: "int", Description: "desired maximum options trading level. 0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles", Completions: []string{"0", "1", "2", "3"}, Source: "body"},
 		{Name: "no-shorting", OASName: "no_shorting", Type: "bool", Description: "if true, account becomes long-only mode", Source: "body"},
 		{Name: "ptp-no-exception-entry", OASName: "ptp_no_exception_entry", Type: "bool", Description: "if set to true then Alpaca will accept orders for PTP symbols with no exception. Default is false", Source: "body"},
 		{Name: "suspend-trade", OASName: "suspend_trade", Type: "bool", Description: "if true, new orders are blocked", Source: "body"},
-		{Name: "trade-confirm-email", OASName: "trade_confirm_email", Type: "string", Description: "all or none. If none, emails for order fills are not sent", Source: "body"},
+		{Name: "trade-confirm-email", OASName: "trade_confirm_email", Type: "string", Description: "all or none. If none, emails for order fills are not sent", Completions: []string{"all", "none"}, Source: "body"},
 	},
 }
 
@@ -1111,7 +1198,7 @@ var PatchOrderByOrderIDOp = Op{
 		{Name: "order-id", OASName: "order_id", Type: "string", Description: "order id", Required: true, Source: "path"},
 		{Name: "qty", OASName: "qty", Type: "string", Description: "number of shares to trade.\n\nYou can only patch full shares for now.\n\nQty of equity fractional orders are not allowed ...", Source: "body"},
 		{Name: "stop-price", OASName: "stop_price", Type: "string", Description: "required if original order type is limit or stop_limit", Source: "body"},
-		{Name: "time-in-force", OASName: "time_in_force", Type: "string", Description: "time-In-Force values supported by Alpaca vary based on the order's security type", Completions: []string{"cls", "day", "fok", "gtc", "ioc", "opg"}, Source: "body"},
+		{Name: "time-in-force", OASName: "time_in_force", Type: "string", Description: "time-In-Force values supported by Alpaca vary based on the order's security type", Completions: []string{"cls", "day", "fok", "gtc", "gtd", "ioc", "opg"}, Source: "body"},
 		{Name: "trail", OASName: "trail", Type: "string", Description: "the new value of the trail_price or trail_percent value (works only for type=\"trailing_stop\")", Source: "body"},
 	},
 }
@@ -1126,10 +1213,12 @@ var PostOrderOp = Op{
 	Flags: []FlagDef{
 		{Name: "advanced-instructions", OASName: "advanced_instructions", Type: "string", Description: "advanced instructions for Elite Smart Router: https://docs.alpaca.markets/docs/alpaca-elite-smart-router", Source: "body"},
 		{Name: "client-order-id", OASName: "client_order_id", Type: "string", Description: "A unique identifier for the order. Automatically generated if not sent. (<= 128 characters)", Source: "body"},
+		{Name: "event-outcome", OASName: "event_outcome", Type: "string", Description: "which side of an event contract this order or position is for", Completions: []string{"no", "yes"}, Source: "body"},
+		{Name: "expires-at", OASName: "expires_at", Type: "string", Description: "required when time_in_force is gtd. Must be in the future. Rejected for every other time in force", Source: "body"},
 		{Name: "extended-hours", OASName: "extended_hours", Type: "bool", Description: "(default) false", Source: "body"},
 		{Name: "legs", OASName: "legs", Type: "string", Description: "list of order legs (<= 4)", Source: "body"},
 		{Name: "limit-price", OASName: "limit_price", Type: "string", Description: "required if type is limit or stop_limit.", Source: "body"},
-		{Name: "notional", OASName: "notional", Type: "string", Description: "dollar amount to trade. Cannot work with qty. Can only work for market order types and day for time in force", Source: "body"},
+		{Name: "notional", OASName: "notional", Type: "string", Description: "dollar amount to trade", Source: "body"},
 		{Name: "order-class", OASName: "order_class", Type: "string", Description: "order classes supported by Alpaca vary based on the order's security type", Completions: []string{"bracket", "mleg", "oco", "oto", "simple"}, Source: "body"},
 		{Name: "position-intent", OASName: "position_intent", Type: "string", Description: "represents the desired position strategy", Completions: []string{"buy_to_close", "buy_to_open", "sell_to_close", "sell_to_open"}, Source: "body"},
 		{Name: "qty", OASName: "qty", Type: "string", Description: "number of shares to trade", Source: "body"},
@@ -1138,7 +1227,7 @@ var PostOrderOp = Op{
 		{Name: "stop-price", OASName: "stop_price", Type: "string", Description: "required if type is stop or stop_limit", Source: "body"},
 		{Name: "symbol", OASName: "symbol", Type: "string", Description: "symbol, asset ID, or currency pair to identify the asset to trade, required for all order classes except for mleg", Source: "body"},
 		{Name: "take-profit", OASName: "take_profit", Type: "string", Description: "takes in a string/number value for limit_price", Source: "body"},
-		{Name: "time-in-force", OASName: "time_in_force", Type: "string", Description: "time-In-Force values supported by Alpaca vary based on the order's security type", Completions: []string{"cls", "day", "fok", "gtc", "ioc", "opg"}, Source: "body"},
+		{Name: "time-in-force", OASName: "time_in_force", Type: "string", Description: "time-In-Force values supported by Alpaca vary based on the order's security type", Completions: []string{"cls", "day", "fok", "gtc", "gtd", "ioc", "opg"}, Source: "body"},
 		{Name: "trail-percent", OASName: "trail_percent", Type: "string", Description: "this or trail_price is required if type is trailing_stop", Source: "body"},
 		{Name: "trail-price", OASName: "trail_price", Type: "string", Description: "this or trail_percent is required if type is trailing_stop", Source: "body"},
 		{Name: "type", OASName: "type", Type: "string", Default: "market", Description: "order types supported by Alpaca vary based on the order's security type", Completions: []string{"limit", "market", "stop", "stop_limit", "trailing_stop"}, Source: "body"},
@@ -1150,7 +1239,8 @@ var PostTokenizationMintOp = Op{
 	Long: "This endpoint is used by an Authorized Participant to request the minting of a tokenized asset",
 	Flags: []FlagDef{
 		{Name: "idempotency-key", OASName: "Idempotency-Key", Type: "string", Description: "optional client-generated key for safe retries and duplicate request detection.\nThis endpoint currently accepts keys ...", Source: "header"},
-		{Name: "issuer", OASName: "issuer", Type: "string", Description: "tokenized asset's issuer", Completions: []string{"binance", "coinbase", "ondo", "st0x", "xstocks"}, Source: "body"},
+		{Name: "client-request-id", OASName: "client_request_id", Type: "string", Description: "optional label of your choosing for this mint request", Source: "body"},
+		{Name: "issuer", OASName: "issuer", Type: "string", Description: "tokenized asset's issuer", Completions: []string{"binance", "bitget", "coinbase", "ondo", "robinhood", "st0x", "xstocks"}, Source: "body"},
 		{Name: "network", OASName: "network", Type: "string", Description: "token's blockchain network", Completions: []string{"arbitrum", "base", "binance", "cronos", "ethereum", "hypercore", "hyperevm", "mantle", "robinhood", "solana", "ton", "tron"}, Source: "body"},
 		{Name: "qty", OASName: "qty", Type: "string", Description: "underlying quantity to convert into the tokenized asset. It can be fractional", Source: "body"},
 		{Name: "underlying-symbol", OASName: "underlying_symbol", Type: "string", Description: "underlying asset symbol", Source: "body"},
@@ -1173,7 +1263,7 @@ var RemoveAssetFromWatchlistOp = Op{
 	Long:    "Delete one entry for an asset by symbol name",
 	Example: `  alpaca watchlist remove --watchlist-id <id> --symbol AAPL`,
 	Flags: []FlagDef{
-		{Name: "symbol", OASName: "symbol", Type: "string", Description: "symbol name to remove from the watchlist content", Required: true, Source: "path"},
+		{Name: "symbol", OASName: "symbol", Type: "string", Description: "symbol name to remove from the watchlist content. For an option contract, use its OCC symbol, contract ID or name", Required: true, Source: "path"},
 		{Name: "watchlist-id", OASName: "watchlist_id", Type: "string", Description: "watchlist ID", Required: true, Source: "path"},
 	},
 }
@@ -1241,20 +1331,20 @@ var UpdateWhitelistedAddressTravelRuleInfoOp = Op{
 var accountConfigurationsResponseFields = []ResponseField{
 	{Name: "disable_overnight_trading", Type: "boolean", Description: "if true, overnight trading is disabled"},
 	{Name: "fractional_trading", Type: "boolean", Description: "if true, account is able to participate in fractional trading"},
-	{Name: "max_margin_multiplier", Type: "string", Description: "can be \"1\", \"2\", or \"4\""},
+	{Name: "max_margin_multiplier", Type: "string", Description: "decimal string. Public requests accept \"1\", \"2\", or \"4\". Responses can also return other values set by Alpaca"},
 	{Name: "max_options_trading_level", Type: "integer", Description: "desired maximum options trading level. 0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles", EnumValues: []string{"0", "1", "2", "3"}},
 	{Name: "no_shorting", Type: "boolean", Description: "if true, account becomes long-only mode"},
 	{Name: "ptp_no_exception_entry", Type: "boolean", Description: "if set to true then Alpaca will accept orders for PTP symbols with no exception. Default is false"},
 	{Name: "suspend_trade", Type: "boolean", Description: "if true, new orders are blocked"},
-	{Name: "trade_confirm_email", Type: "string", Description: "all or none. If none, emails for order fills are not sent"},
+	{Name: "trade_confirm_email", Type: "enum", Description: "all or none. If none, emails for order fills are not sent", EnumValues: []string{"all", "none"}},
 }
 
 var assetsResponseFields = []ResponseField{
 	{Name: "attributes", Type: "[]enum", Description: "attributes", EnumValues: []string{"fractional_eh_enabled", "has_options", "ipo", "options_late_close", "overnight_halted", "overnight_tradable", "ptp_no_exception", "ptp_with_exception"}},
 	{Name: "borrow_status", Type: "enum", Description: "borrow status for US equity assets. This field is omitted for non-US-equity assets", EnumValues: []string{"easy_to_borrow", "hard_to_borrow"}},
-	{Name: "class", Type: "enum", Description: "this represents the category to which the asset belongs to", EnumValues: []string{"corporate", "crypto", "crypto_perp", "global_equity", "ipo", "treasury", "us_equity", "us_equity_chain", "us_index", "us_option"}},
+	{Name: "class", Type: "enum", Description: "this represents the category to which the asset belongs to", EnumValues: []string{"corporate", "crypto", "crypto_perp", "event_contract", "global_equity", "ipo", "treasury", "us_equity", "us_equity_chain", "us_index", "us_option"}},
 	{Name: "cusip", Type: "string", Description: "CUSIP identifier for the asset (US Equities only).\nTo request a specific CUSIP, please reach out to Alpaca support"},
-	{Name: "exchange", Type: "enum", Description: "represents the current exchanges Alpaca supports", EnumValues: []string{"AMEX", "ARCA", "BATS", "CRYPTO", "NASDAQ", "NYSE", "NYSEARCA", "OTC"}},
+	{Name: "exchange", Type: "enum", Description: "represents the current exchanges Alpaca supports", EnumValues: []string{"AMEX", "ARCA", "ASCX", "BATS", "CRXL", "CRYPTO", "ERSX", "INDEX", "NASDAQ", "NYSE", "NYSEARCA", "OTC", "TXSE", "kalshi"}},
 	{Name: "fractionable", Type: "boolean", Description: "asset is fractionable or not"},
 	{Name: "id", Type: "string", Description: "asset ID"},
 	{Name: "maintenance_margin_requirement", Type: "number", Description: "**deprecated**: Please use margin_requirement_long or margin_requirement_short instead"},
@@ -1327,13 +1417,14 @@ var optionSnapshotsRespResponseFields = []ResponseField{
 }
 
 var orderResponseFields = []ResponseField{
-	{Name: "asset_class", Type: "enum", Description: "this represents the category to which the asset belongs to", EnumValues: []string{"corporate", "crypto", "crypto_perp", "global_equity", "ipo", "treasury", "us_equity", "us_equity_chain", "us_index", "us_option"}},
+	{Name: "asset_class", Type: "enum", Description: "this represents the category to which the asset belongs to", EnumValues: []string{"corporate", "crypto", "crypto_perp", "event_contract", "global_equity", "ipo", "treasury", "us_equity", "us_equity_chain", "us_index", "us_option"}},
 	{Name: "asset_id", Type: "string", Description: "asset ID (For options this represents the option contract ID)"},
 	{Name: "canceled_at", Type: "string", Description: "canceled at"},
 	{Name: "client_order_id", Type: "string", Description: "client unique order ID"},
 	{Name: "created_at", Type: "string", Description: "created at"},
+	{Name: "event_outcome", Type: "enum", Description: "which side of an event contract this order or position is for", EnumValues: []string{"no", "yes"}},
 	{Name: "expired_at", Type: "string", Description: "expired at"},
-	{Name: "expires_at", Type: "string", Description: "expires at"},
+	{Name: "expires_at", Type: "string", Description: "when the order expires"},
 	{Name: "extended_hours", Type: "boolean", Description: "if true, eligible for execution outside regular trading hours"},
 	{Name: "failed_at", Type: "string", Description: "failed at"},
 	{Name: "filled_at", Type: "string", Description: "filled at"},
@@ -1355,11 +1446,11 @@ var orderResponseFields = []ResponseField{
 	{Name: "replaced_by", Type: "string", Description: "order ID that this order was replaced by"},
 	{Name: "replaces", Type: "string", Description: "order ID that this order replaces"},
 	{Name: "side", Type: "enum", Description: "represents which side this order was on:\n- buy\n- sell\nRequired for all order classes except for mleg", EnumValues: []string{"buy", "sell"}},
-	{Name: "status", Type: "enum", Description: "an order executed through Alpaca can experience several status changes during its lifecycle", EnumValues: []string{"accepted", "accepted_for_bidding", "calculated", "canceled", "done_for_day", "expired", "filled", "held", "new", "partially_filled", "pending_cancel", "pending_new", "pending_replace", "rejected", "replaced", "stopped", "suspended"}},
+	{Name: "status", Type: "enum", Description: "an order executed through Alpaca can experience several status changes during its lifecycle", EnumValues: []string{"accepted", "accepted_for_bidding", "calculated", "canceled", "done_for_day", "expired", "filled", "held", "new", "partially_filled", "pending_cancel", "pending_new", "pending_replace", "pending_review", "rejected", "replaced", "stopped", "suspended"}},
 	{Name: "stop_price", Type: "string", Description: "stop price"},
 	{Name: "submitted_at", Type: "string", Description: "submitted at"},
 	{Name: "symbol", Type: "string", Description: "asset symbol, required for all order classes except for mleg"},
-	{Name: "time_in_force", Type: "enum", Description: "time-In-Force values supported by Alpaca vary based on the order's security type", EnumValues: []string{"cls", "day", "fok", "gtc", "ioc", "opg"}},
+	{Name: "time_in_force", Type: "enum", Description: "time-In-Force values supported by Alpaca vary based on the order's security type", EnumValues: []string{"cls", "day", "fok", "gtc", "gtd", "ioc", "opg"}},
 	{Name: "trail_percent", Type: "string", Description: "percent value away from the high water mark for trailing stop orders"},
 	{Name: "trail_price", Type: "string", Description: "dollar value away from the high water mark for trailing stop orders"},
 	{Name: "type", Type: "enum", Description: "order types supported by Alpaca vary based on the order's security type", EnumValues: []string{"limit", "market", "stop", "stop_limit", "trailing_stop"}},
@@ -1367,7 +1458,7 @@ var orderResponseFields = []ResponseField{
 }
 
 var positionResponseFields = []ResponseField{
-	{Name: "asset_class", Type: "enum", Description: "this represents the category to which the asset belongs to", EnumValues: []string{"corporate", "crypto", "crypto_perp", "global_equity", "ipo", "treasury", "us_equity", "us_equity_chain", "us_index", "us_option"}},
+	{Name: "asset_class", Type: "enum", Description: "this represents the category to which the asset belongs to", EnumValues: []string{"corporate", "crypto", "crypto_perp", "event_contract", "global_equity", "ipo", "treasury", "us_equity", "us_equity_chain", "us_index", "us_option"}},
 	{Name: "asset_id", Type: "string", Description: "asset ID (For options this represents the option contract ID)"},
 	{Name: "asset_marginable", Type: "boolean", Description: "asset marginable"},
 	{Name: "avg_entry_price", Type: "string", Description: "average entry price of the position"},
@@ -1375,7 +1466,8 @@ var positionResponseFields = []ResponseField{
 	{Name: "change_today", Type: "string", Description: "percent change from last day price (by a factor of 1)"},
 	{Name: "cost_basis", Type: "string", Description: "total cost basis in dollar"},
 	{Name: "current_price", Type: "string", Description: "current asset price per share"},
-	{Name: "exchange", Type: "enum", Description: "represents the current exchanges Alpaca supports", EnumValues: []string{"AMEX", "ARCA", "BATS", "CRYPTO", "NASDAQ", "NYSE", "NYSEARCA", "OTC"}},
+	{Name: "event_outcome", Type: "enum", Description: "which side of an event contract this order or position is for", EnumValues: []string{"no", "yes"}},
+	{Name: "exchange", Type: "enum", Description: "represents the current exchanges Alpaca supports", EnumValues: []string{"AMEX", "ARCA", "ASCX", "BATS", "CRXL", "CRYPTO", "ERSX", "INDEX", "NASDAQ", "NYSE", "NYSEARCA", "OTC", "TXSE", "kalshi"}},
 	{Name: "lastday_price", Type: "string", Description: "last day's asset price per share based on the closing value of the last trading day"},
 	{Name: "market_value", Type: "string", Description: "total dollar amount of the position"},
 	{Name: "prev_swap_rate", Type: "string", Description: "exchange rate as of the previous close (i.e. yesterday's rate)"},
@@ -1392,18 +1484,21 @@ var positionResponseFields = []ResponseField{
 }
 
 var tokenizationRequestResponseFields = []ResponseField{
+	{Name: "account", Type: "string", Description: "**Deprecation notice:**"},
 	{Name: "client_account_id", Type: "string", Description: "alpaca account UUID of the Authorized Participant associated with this tokenization request"},
 	{Name: "client_external_account_id", Type: "string", Description: "issuer-side account identifier of the Authorized Participant associated with this tokenization request"},
 	{Name: "client_request_id", Type: "string", Description: "authorized Participant-supplied label associated with this tokenization request"},
 	{Name: "created_at", Type: "string", Description: "created at"},
 	{Name: "fees", Type: "string", Description: "fees charged for this tokenization request"},
-	{Name: "issuer", Type: "enum", Description: "tokenized asset's issuer", EnumValues: []string{"binance", "coinbase", "ondo", "st0x", "xstocks"}},
+	{Name: "issuer", Type: "enum", Description: "tokenized asset's issuer", EnumValues: []string{"binance", "bitget", "coinbase", "ondo", "robinhood", "st0x", "xstocks"}},
+	{Name: "issuer_account", Type: "string", Description: "**Deprecation notice:**"},
 	{Name: "issuer_request_id", Type: "string", Description: "unique identifier of the tokenization request set by the issuer"},
 	{Name: "network", Type: "enum", Description: "token's blockchain network", EnumValues: []string{"arbitrum", "base", "binance", "cronos", "ethereum", "hypercore", "hyperevm", "mantle", "robinhood", "solana", "ton", "tron"}},
 	{Name: "qty", Type: "string", Description: "quantity to convert for this tokenization request. It can be fractional"},
 	{Name: "status", Type: "enum", Description: "status of the tokenization request", EnumValues: []string{"completed", "pending", "rejected"}},
 	{Name: "token_symbol", Type: "string", Description: "tokenized asset symbol"},
 	{Name: "tokenization_request_id", Type: "string", Description: "unique identifier of the tokenization request set by Alpaca"},
+	{Name: "transfer_status", Type: "enum", Description: "whether Alpaca has moved the underlying shares for this tokenization request", EnumValues: []string{"completed", "pending", "rejected"}},
 	{Name: "tx_hash", Type: "string", Description: "transaction hash of the completed request on the blockchain"},
 	{Name: "type", Type: "enum", Description: "tokenization request type", EnumValues: []string{"mint", "redeem"}},
 	{Name: "underlying_symbol", Type: "string", Description: "underlying asset symbol"},
@@ -1483,9 +1578,6 @@ func ResponseSchema(opName string) ([]ResponseField, bool) {
 			"FixedIncomeLatestQuotes": {
 				{Name: "quotes", Type: "map[string]object", Description: "quotes"},
 			},
-			"LatestRates": {
-				{Name: "rates", Type: "map[string]object", Description: "rates"},
-			},
 			"LegacyClock": {
 				{Name: "is_open", Type: "boolean", Description: "whether or not the market is open"},
 				{Name: "next_close", Type: "string", Description: "next market close timestamp"},
@@ -1518,10 +1610,6 @@ func ResponseSchema(opName string) ([]ResponseField, bool) {
 				{Name: "currency", Type: "string", Description: "currency"},
 				{Name: "next_page_token", Type: "string", Description: "pagination token for the next page"},
 				{Name: "trades", Type: "map[string][]object", Description: "trades"},
-			},
-			"Rates": {
-				{Name: "next_page_token", Type: "string", Description: "pagination token for the next page"},
-				{Name: "rates", Type: "map[string][]object", Description: "rates"},
 			},
 			"StockAuctionSingle": {
 				{Name: "auctions", Type: "[]object", Description: "auctions"},
@@ -1594,12 +1682,36 @@ func ResponseSchema(opName string) ([]ResponseField, bool) {
 				{Name: "next_page_token", Type: "string", Description: "pagination token for the next page"},
 				{Name: "trades", Type: "map[string][]object", Description: "trades"},
 			},
+			"StockV3Bars": {
+				{Name: "bars", Type: "map[string][]object", Description: "bars keyed by symbol (TICKER:MIC)"},
+				{Name: "next_page_token", Type: "string", Description: "pagination token for the next page"},
+			},
+			"StockV3LatestBars": {
+				{Name: "bars", Type: "map[string]object", Description: "latest minute bars keyed by symbol (TICKER:MIC)"},
+			},
+			"StockV3LatestQuotes": {
+				{Name: "quotes", Type: "map[string]object", Description: "latest quotes keyed by symbol (TICKER:MIC)"},
+			},
+			"StockV3LatestTrades": {
+				{Name: "trades", Type: "map[string]object", Description: "latest trades keyed by symbol (TICKER:MIC)"},
+			},
+			"StockV3Quotes": {
+				{Name: "next_page_token", Type: "string", Description: "pagination token for the next page"},
+				{Name: "quotes", Type: "map[string][]object", Description: "quotes keyed by symbol (TICKER:MIC)"},
+			},
+			"StockV3Snapshots": {
+				{Name: "snapshots", Type: "map[string]object", Description: "snapshots keyed by symbol (TICKER:MIC)"},
+			},
+			"StockV3Trades": {
+				{Name: "next_page_token", Type: "string", Description: "pagination token for the next page"},
+				{Name: "trades", Type: "map[string][]object", Description: "trades keyed by symbol (TICKER:MIC)"},
+			},
 			"AddAssetToWatchlist":       watchlistResponseFields,
 			"AddAssetToWatchlistByName": watchlistResponseFields,
 			"CreateLocates":             locateResponseFields,
 			"CreateWhitelistedAddress":  whitelistedAddressResponseFields,
 			"DeleteAllOpenPositions": {
-				{Name: "body", Type: "object", Description: "orders API allows a user to monitor, place and cancel their orders with Alpaca.\n\nEach order has a unique identifier p..."},
+				{Name: "body", Type: "any", Description: "order used to close out the position when status is 200; otherwise the error object"},
 				{Name: "status", Type: "integer", Description: "HTTP status code for the attempt to close this position"},
 				{Name: "symbol", Type: "string", Description: "symbol name of the asset"},
 			},
@@ -1732,8 +1844,9 @@ func ResponseSchema(opName string) ([]ResponseField, bool) {
 			"PatchOrderByOrderID": orderResponseFields,
 			"PostOrder":           orderResponseFields,
 			"PostTokenizationMint": {
+				{Name: "client_request_id", Type: "string", Description: "client_request_id supplied on the mint request. Omitted when none was supplied"},
 				{Name: "created_at", Type: "string", Description: "created at"},
-				{Name: "issuer", Type: "enum", Description: "tokenized asset's issuer", EnumValues: []string{"binance", "coinbase", "ondo", "st0x", "xstocks"}},
+				{Name: "issuer", Type: "enum", Description: "tokenized asset's issuer", EnumValues: []string{"binance", "bitget", "coinbase", "ondo", "robinhood", "st0x", "xstocks"}},
 				{Name: "network", Type: "enum", Description: "token's blockchain network", EnumValues: []string{"arbitrum", "base", "binance", "cronos", "ethereum", "hypercore", "hyperevm", "mantle", "robinhood", "solana", "ton", "tron"}},
 				{Name: "qty", Type: "string", Description: "quantity to convert for this tokenization request. It can be fractional"},
 				{Name: "status", Type: "enum", Description: "status of the tokenization request", EnumValues: []string{"completed", "pending", "rejected"}},
@@ -1772,7 +1885,6 @@ var AllOps = []Op{
 	CryptoTradesOp,
 	FixedIncomeLatestPricesOp,
 	FixedIncomeLatestQuotesOp,
-	LatestRatesOp,
 	LegacyCalendarOp,
 	LegacyClockOp,
 	LogosOp,
@@ -1786,7 +1898,6 @@ var AllOps = []Op{
 	OptionMetaExchangesOp,
 	OptionSnapshotsOp,
 	OptionTradesOp,
-	RatesOp,
 	StockAuctionSingleOp,
 	StockAuctionsOp,
 	StockBarSingleOp,
@@ -1805,6 +1916,13 @@ var AllOps = []Op{
 	StockSnapshotsOp,
 	StockTradeSingleOp,
 	StockTradesOp,
+	StockV3BarsOp,
+	StockV3LatestBarsOp,
+	StockV3LatestQuotesOp,
+	StockV3LatestTradesOp,
+	StockV3QuotesOp,
+	StockV3SnapshotsOp,
+	StockV3TradesOp,
 	SubscribeToCorporateActionsEventsSSEOp,
 	AddAssetToWatchlistOp,
 	AddAssetToWatchlistByNameOp,
